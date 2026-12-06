@@ -1,5 +1,5 @@
 /* =========================================================
-   1. THEME VARIABLES & BASE RESET
+   [SECTOR 00: SHARED ENGINE & BASE STYLES]
    ========================================================= */
 :root {
   --bg: #0b0a09;
@@ -27,9 +27,6 @@ body {
   line-height: 1.65;
 }
 
-/* =========================================================
-   2. FIXED HEADER & RIGHT-SIDE CHAPTER DOTS
-   ========================================================= */
 .site-header {
   position: fixed;
   top: 0;
@@ -102,9 +99,6 @@ body {
   box-shadow: 0 0 12px rgba(227, 175, 84, 0.7);
 }
 
-/* =========================================================
-   3. FULL-PAGE SNAP CONTAINER & 10 SECTIONS
-   ========================================================= */
 .snap-container {
   height: 100vh;
   width: 100%;
@@ -132,36 +126,10 @@ body {
   z-index: 0;
 }
 
-.bg-hero {
-  background: radial-gradient(circle at 50% 38%, rgba(227, 175, 84, 0.2), #0b0a09 65%);
-}
-
-.bg-bridge {
-  background: radial-gradient(circle at 50% 50%, rgba(164, 125, 72, 0.16), #0d0c0a 70%);
-}
-
-.bg-houses {
-  background: radial-gradient(circle at 50% 45%, rgba(214, 152, 48, 0.22), #120e09 70%);
-}
-
-.bg-river {
-  background:
-    radial-gradient(circle at 50% 80%, rgba(227, 175, 84, 0.18), transparent 50%),
-    linear-gradient(to bottom, #090b10, #13100d);
-}
-
 .bg-base {
   background: radial-gradient(circle at 50% 48%, rgba(227, 175, 84, 0.12), #0b0a09 70%);
 }
 
-/* Section 10: Black Contact Page */
-.bg-contact {
-  background: #000000;
-}
-
-/* =========================================================
-   4. OPENING HERO & CENTER STAGE PANELS
-   ========================================================= */
 .stage-center {
   position: relative;
   z-index: 10;
@@ -179,59 +147,6 @@ body {
   margin-bottom: 1rem;
 }
 
-.hero-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(2.4rem, 5.5vw, 4.3rem);
-  font-weight: 600;
-  line-height: 1.12;
-  margin-bottom: 1.25rem;
-}
-
-.hero-lead {
-  color: var(--muted);
-  font-size: 1.06rem;
-  margin-bottom: 2rem;
-}
-
-.cta-btn {
-  display: inline-block;
-  padding: 0.9rem 2.2rem;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  background: rgba(227, 175, 84, 0.08);
-  text-decoration: none;
-  font-size: 0.88rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.cta-btn:hover {
-  background-color: var(--gold);
-  color: #0b0a09;
-  transform: translateY(-2px);
-  box-shadow: 0 0 28px rgba(227, 175, 84, 0.35);
-}
-
-/* Gamma-Style Staggered Opening Animation */
-.intro-item {
-  opacity: 0;
-  transform: translateY(32px) scale(0.97);
-  filter: blur(6px);
-  transition:
-    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i, 0) * 150ms);
-}
-
-body.is-ready .intro-item {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-}
-
-/* Sections 2–9 Content Card */
 .content-panel {
   background: var(--surface);
   backdrop-filter: blur(10px);
@@ -260,58 +175,6 @@ body.is-ready .intro-item {
   font-size: 1.02rem;
 }
 
-/* Section 10: Black Contact Card */
-.contact-panel {
-  background: #050505;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 3rem 2.5rem;
-  opacity: 0;
-  transform: translateY(28px) scale(0.96);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-}
-
-.stage-section.is-active .contact-panel {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.contact-panel h2 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
-  margin-bottom: 0.9rem;
-}
-
-.contact-sub {
-  color: var(--muted);
-  margin-bottom: 2rem;
-}
-
-.contact-links {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.contact-item {
-  padding: 0.75rem 1.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: var(--text);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: border-color 0.25s ease, color 0.25s ease;
-}
-
-.contact-item:hover {
-  border-color: var(--gold);
-  color: var(--gold-light);
-}
-
-/* =========================================================
-   5. PAPER-THEATER SIDE PROPS
-   ========================================================= */
 .paper-prop {
   position: absolute;
   bottom: 0;
@@ -355,28 +218,85 @@ body.is-ready .intro-item {
   opacity: 1;
   transition-delay: 0.08s;
 }
+/* --- [END SECTOR 00] --- */
 
-/* Hero Hanging Lantern Cutouts */
-.prop-lanterns {
+
+/* --- [SLIDE 01: OPENING HERO] --- */
+.slide-01 .bg-hero {
+  background: radial-gradient(circle at 50% 38%, rgba(227, 175, 84, 0.2), #0b0a09 65%);
+}
+
+.slide-01 .hero-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+}
+
+.slide-01 .hero-lead {
+  color: var(--muted);
+  font-size: 1.06rem;
+  margin-bottom: 2rem;
+}
+
+.slide-01 .cta-btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  background: rgba(227, 175, 84, 0.08);
+  text-decoration: none;
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.slide-01 .cta-btn:hover {
+  background-color: var(--gold);
+  color: #0b0a09;
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(227, 175, 84, 0.35);
+}
+
+.slide-01 .intro-item {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  filter: blur(6px);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 150ms);
+}
+
+body.is-ready .slide-01 .intro-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.slide-01 .prop-lanterns {
   top: 0;
   bottom: auto;
   height: 45vh;
   transform-origin: top center;
 }
 
-.prop-lanterns.prop-left {
+.slide-01 .prop-lanterns.prop-left {
   transform: translateY(-100%) rotate(-5deg);
 }
 
-.prop-lanterns.prop-right {
+.slide-01 .prop-lanterns.prop-right {
   transform: translateY(-100%) rotate(5deg);
 }
 
-.stage-section.is-active .prop-lanterns {
+.slide-01.is-active .prop-lanterns {
   transform: translateY(0) rotate(0deg);
 }
 
-.lantern {
+.slide-01 .lantern {
   position: absolute;
   width: 34px;
   height: 48px;
@@ -385,7 +305,7 @@ body.is-ready .intro-item {
   box-shadow: 0 0 24px rgba(232, 155, 60, 0.55);
 }
 
-.lantern::before {
+.slide-01 .lantern::before {
   content: '';
   position: absolute;
   top: -120px;
@@ -395,13 +315,118 @@ body.is-ready .intro-item {
   background: rgba(227, 175, 84, 0.45);
 }
 
-.l1 { top: 110px; left: 28%; }
-.l2 { top: 170px; left: 58%; transform: scale(0.85); }
-.l3 { top: 125px; right: 28%; }
-.l4 { top: 185px; right: 56%; transform: scale(0.85); }
+.slide-01 .l1 { top: 110px; left: 28%; }
+.slide-01 .l2 { top: 170px; left: 58%; transform: scale(0.85); }
+.slide-01 .l3 { top: 125px; right: 28%; }
+.slide-01 .l4 { top: 185px; right: 56%; transform: scale(0.85); }
+/* --- [END SLIDE 01] --- */
+
+
+/* --- [SLIDE 02: CHÙA CẦU] --- */
+.slide-02 .bg-bridge {
+  background: radial-gradient(circle at 50% 50%, rgba(164, 125, 72, 0.16), #0d0c0a 70%);
+}
+/* --- [END SLIDE 02] --- */
+
+
+/* --- [SLIDE 03: ANCIENT OCHRE SHOPHOUSES] --- */
+.slide-03 .bg-houses {
+  background: radial-gradient(circle at 50% 45%, rgba(214, 152, 48, 0.22), #120e09 70%);
+}
+/* --- [END SLIDE 03] --- */
+
+
+/* --- [SLIDE 04: HOÀI RIVER LANTERN WATERS] --- */
+.slide-04 .bg-river {
+  background:
+    radial-gradient(circle at 50% 80%, rgba(227, 175, 84, 0.18), transparent 50%),
+    linear-gradient(to bottom, #090b10, #13100d);
+}
+/* --- [END SLIDE 04] --- */
+
+
+/* --- [SLIDE 05: BASE SPACE] --- */
+.slide-05 {}
+/* --- [END SLIDE 05] --- */
+
+
+/* --- [SLIDE 06: BASE SPACE] --- */
+.slide-06 {}
+/* --- [END SLIDE 06] --- */
+
+
+/* --- [SLIDE 07: BASE SPACE] --- */
+.slide-07 {}
+/* --- [END SLIDE 07] --- */
+
+
+/* --- [SLIDE 08: BASE SPACE] --- */
+.slide-08 {}
+/* --- [END SLIDE 08] --- */
+
+
+/* --- [SLIDE 09: BASE SPACE] --- */
+.slide-09 {}
+/* --- [END SLIDE 09] --- */
+
+
+/* --- [SLIDE 10: BLACK CONTACTS FINALE] --- */
+.slide-10 .bg-contact {
+  background: #000000;
+}
+
+.slide-10 .contact-panel {
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3rem 2.5rem;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.slide-10.is-active .contact-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.slide-10 .contact-panel h2 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  margin-bottom: 0.9rem;
+}
+
+.slide-10 .contact-sub {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.slide-10 .contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.slide-10 .contact-item {
+  padding: 0.75rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.slide-10 .contact-item:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+/* --- [END SLIDE 10] --- */
+
 
 /* =========================================================
-   6. RESPONSIVE ADJUSTMENTS
+   [SECTOR 99: RESPONSIVE OVERRIDES]
    ========================================================= */
 @media (max-width: 768px) {
   .site-nav {
