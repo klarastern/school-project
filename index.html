@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hội An — Ancient Port &amp; Lanterns</title>
+  <title>Hội An — Paper &amp; Lantern Chronicles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,100 +14,164 @@
 </head>
 <body class="is-loading">
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="top">
-    <a href="#top" class="brand">HỘI AN</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#hero">Opening</a>
-      <a href="#spaces">Spaces</a>
-      <a href="#atmosphere">Atmosphere</a>
+  <!-- Fixed Top Header -->
+  <header class="site-header">
+    <a href="#sec-hero" class="brand">HỘI AN</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#sec-hero">Opening</a>
+      <a href="#sec-bridge">Chùa Cầu</a>
+      <a href="#sec-houses">Old Town</a>
+      <a href="#sec-river">Hoài River</a>
     </nav>
   </header>
 
-  <main>
+  <!-- Right-Side Vertical Chapter Dots (Where Winds Meet style) -->
+  <aside class="chapter-dots" aria-label="Chapter Navigation">
+    <button class="dot is-active" data-target="sec-hero" aria-label="Opening"></button>
+    <button class="dot" data-target="sec-bridge" aria-label="Chùa Cầu"></button>
+    <button class="dot" data-target="sec-houses" aria-label="Old Town"></button>
+    <button class="dot" data-target="sec-river" aria-label="Hoài River"></button>
+  </aside>
 
-    <!-- 1. Opening Hero (Gamma-style entrance + atmospheric showcase base) -->
-    <section class="hero" id="hero">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-      <div class="hero-inner">
+  <!-- Full-Screen Snap Container -->
+  <main class="snap-container" id="snap-container">
+
+    <!-- SECTION 1: Gamma-Style Opening Hero -->
+    <section class="stage-section hero-stage" id="sec-hero">
+      <div class="stage-bg bg-hero"></div>
+
+      <!-- Paper-Cut Hanging Lantern Props -->
+      <div class="paper-prop prop-left prop-lanterns" aria-hidden="true">
+        <div class="lantern l1"></div>
+        <div class="lantern l2"></div>
+      </div>
+      <div class="paper-prop prop-right prop-lanterns" aria-hidden="true">
+        <div class="lantern l3"></div>
+        <div class="lantern l4"></div>
+      </div>
+
+      <div class="stage-center">
         <p class="eyebrow intro-item" style="--i: 0">UNESCO HERITAGE • QUẢNG NAM</p>
         <h1 class="hero-title intro-item" style="--i: 1">Where Lanterns Drift &amp; Time Lingers</h1>
         <p class="hero-lead intro-item" style="--i: 2">
-          Step inside the timber lanes, ochre facades, and riverfront nights of Hội An—crafted as an interactive visual journey.
+          Scroll down to step through the paper-cut streets, covered bridges, and glowing riverfronts of ancient Hội An.
         </p>
-        <div class="hero-cta intro-item" style="--i: 3">
-          <a href="#spaces" class="cta-btn">Enter the Spaces</a>
+        <div class="intro-item" style="--i: 3">
+          <a href="#sec-bridge" class="cta-btn">Begin Journey</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. Spaces Showcase (Where Winds Meet-inspired interactive space selector + scroll reveals) -->
-    <section class="spaces-section" id="spaces">
-      <div class="section-head reveal-block">
-        <p class="eyebrow">ICONIC SPACES</p>
-        <h2>Distinct Corners of the Old Town</h2>
+    <!-- SECTION 2: Chùa Cầu (Japanese Covered Bridge) -->
+    <section class="stage-section" id="sec-bridge">
+      <div class="stage-bg bg-bridge"></div>
+
+      <!-- Side Props: Layered Bridge Eaves & Stone Pillars -->
+      <div class="paper-prop prop-left prop-architecture" aria-hidden="true">
+        <svg viewBox="0 0 320 500" class="cutout-svg">
+          <!-- Back roof layer -->
+          <path d="M-20,170 Q130,130 260,195 L230,225 L-20,225 Z" fill="#2a2118" />
+          <!-- Front curved pagoda eave -->
+          <path d="M-20,210 Q150,165 300,240 L270,265 L-20,265 Z" fill="#3d2e20" />
+          <!-- Wooden pillars & railing -->
+          <rect x="30" y="265" width="22" height="235" fill="#241b13" />
+          <rect x="140" y="265" width="22" height="235" fill="#2d2218" />
+          <rect x="-20" y="360" width="260" height="18" fill="#3d2e20" />
+        </svg>
       </div>
 
-      <!-- Interactive Space Tabs (we will wire this up cleanly in JS & CSS next) -->
-      <div class="space-tabs reveal-block" role="tablist" aria-label="Hội An Spaces">
-        <button class="space-tab is-active" type="button" data-space="bridge">Chùa Cầu</button>
-        <button class="space-tab" type="button" data-space="streets">Ancient Streets</button>
-        <button class="space-tab" type="button" data-space="river">Hoài River Night</button>
-        <button class="space-tab" type="button" data-space="crafts">Lantern &amp; Silk Guilds</button>
+      <div class="paper-prop prop-right prop-architecture" aria-hidden="true">
+        <svg viewBox="0 0 320 500" class="cutout-svg">
+          <path d="M340,150 Q180,115 40,185 L70,215 L340,215 Z" fill="#261d15" />
+          <path d="M340,195 Q160,155 15,230 L45,255 L340,255 Z" fill="#3b2c1e" />
+          <rect x="160" y="255" width="22" height="245" fill="#2d2218" />
+          <rect x="265" y="255" width="22" height="245" fill="#211811" />
+          <rect x="80" y="355" width="260" height="18" fill="#3b2c1e" />
+        </svg>
       </div>
 
-      <!-- Featured Space Stage -->
-      <div class="space-stage reveal-block" id="space-stage">
-        <div class="space-media">
-          <div class="media-frame" id="space-visual">
-            <span class="media-label">Chùa Cầu — Covered Bridge &amp; Shrine</span>
-          </div>
-        </div>
-        <div class="space-info">
-          <span class="space-tag" id="space-tag">01 / LANDMARK</span>
-          <h3 id="space-title">Japanese Covered Bridge</h3>
-          <p id="space-desc">
-            Spanning the small canal between historic merchant quarters, Chùa Cầu pairs carved timber arches with quiet sanctuary details.
-          </p>
-        </div>
-      </div>
-
-      <!-- Scroll-Triggered Space Cards Below -->
-      <div class="space-stream">
-        <article class="stream-item reveal-block">
-          <span class="stream-index">SPACE 01</span>
-          <h3>Chùa Cầu &amp; Canal</h3>
-          <p>Historic covered crossing linking old trading quarters with weathered wood and stone steps.</p>
-        </article>
-
-        <article class="stream-item reveal-block">
-          <span class="stream-index">SPACE 02</span>
-          <h3>Ochre Shophouses</h3>
-          <p>Narrow two-story merchant homes with mossy yin-yang roof tiles and deep courtyards.</p>
-        </article>
-
-        <article class="stream-item reveal-block">
-          <span class="stream-index">SPACE 03</span>
-          <h3>Hoài River Waterfront</h3>
-          <p>Evening reflections of silk lanterns and wooden boats along the water's edge.</p>
-        </article>
+      <div class="stage-center content-panel">
+        <span class="chapter-tag">CHAPTER 01 • THE CROSSING</span>
+        <h2>Chùa Cầu (Japanese Covered Bridge)</h2>
+        <p>
+          Built in the 1590s, this roofed timber bridge arches across a quiet canal—uniting carved wooden beams, weathered yin-yang roof tiles, and a small inner shrine.
+        </p>
       </div>
     </section>
 
-    <!-- 3. Atmosphere / Closing Section -->
-    <section class="atmosphere-section reveal-block" id="atmosphere">
-      <p class="eyebrow">MOOD &amp; MOTION</p>
-      <h2>Built for Slow Scrolling &amp; Atmospheric Transitions</h2>
-      <p>
-        Once this structure is in place, we will shape the dark-ink &amp; lantern-gold look in <code>style.css</code> and the entrance/scroll/tab transitions in <code>script.js</code>.
-      </p>
+    <!-- SECTION 3: Mustard-Yellow Ancient Houses -->
+    <section class="stage-section" id="sec-houses">
+      <div class="stage-bg bg-houses"></div>
+
+      <!-- Side Props: Stacked Hội An Ochre Shophouses -->
+      <div class="paper-prop prop-left prop-houses" aria-hidden="true">
+        <svg viewBox="0 0 340 540" class="cutout-svg">
+          <!-- Back taller shophouse -->
+          <polygon points="-20,120 180,70 250,150 -20,150" fill="#5e3219" />
+          <rect x="-20" y="150" width="240" height="390" fill="#b88428" />
+          <!-- Wooden shutter windows -->
+          <rect x="40" y="190" width="55" height="80" fill="#2b1e14" />
+          <rect x="125" y="190" width="55" height="80" fill="#2b1e14" />
+          <!-- Front lower eaves -->
+          <polygon points="-20,295 275,295 255,320 -20,320" fill="#472411" />
+          <rect x="50" y="355" width="110" height="185" fill="#241911" />
+        </svg>
+      </div>
+
+      <div class="paper-prop prop-right prop-houses" aria-hidden="true">
+        <svg viewBox="0 0 340 540" class="cutout-svg">
+          <polygon points="360,100 150,55 85,140 360,140" fill="#542c16" />
+          <rect x="115" y="140" width="245" height="400" fill="#a87622" />
+          <rect x="155" y="185" width="55" height="85" fill="#2b1e14" />
+          <rect x="240" y="185" width="55" height="85" fill="#2b1e14" />
+          <polygon points="360,290 65,290 85,315 360,315" fill="#422110" />
+          <rect x="170" y="350" width="115" height="190" fill="#241911" />
+        </svg>
+      </div>
+
+      <div class="stage-center content-panel">
+        <span class="chapter-tag">CHAPTER 02 • OCHRE LANES</span>
+        <h2>Centuries-Old Merchant Houses</h2>
+        <p>
+          Golden lime-washed facades, dark ironwood columns, and cascading bougainvillea line narrow pedestrian alleys where Vietnamese, Chinese, and Japanese motifs meet.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Hoài River Nightfall -->
+    <section class="stage-section" id="sec-river">
+      <div class="stage-bg bg-river"></div>
+
+      <!-- Side Props: Wooden Sampan Bows & Glowing Silk Lanterns -->
+      <div class="paper-prop prop-left prop-river" aria-hidden="true">
+        <svg viewBox="0 0 320 500" class="cutout-svg">
+          <!-- Hanging pole & lantern -->
+          <line x1="0" y1="90" x2="180" y2="120" stroke="#3b2b1d" stroke-width="6" />
+          <ellipse cx="165" cy="165" rx="26" ry="34" fill="#e89b3c" />
+          <!-- Wooden boat bow entering from left -->
+          <path d="M-30,410 Q140,425 270,375 Q210,455 -30,460 Z" fill="#291d14" />
+        </svg>
+      </div>
+
+      <div class="paper-prop prop-right prop-river" aria-hidden="true">
+        <svg viewBox="0 0 320 500" class="cutout-svg">
+          <line x1="320" y1="80" x2="140" y2="115" stroke="#3b2b1d" stroke-width="6" />
+          <ellipse cx="155" cy="160" rx="26" ry="34" fill="#d95b38" />
+          <!-- Wooden boat bow entering from right -->
+          <path d="M350,415 Q180,430 50,380 Q110,460 350,465 Z" fill="#291d14" />
+        </svg>
+      </div>
+
+      <div class="stage-center content-panel">
+        <span class="chapter-tag">CHAPTER 03 • NIGHTFALL</span>
+        <h2>Hoài River Lantern Waters</h2>
+        <p>
+          As dusk settles over the water, wooden sampans glide past mirrored reflections of silk lanterns and floating flower candles.
+        </p>
+      </div>
     </section>
 
   </main>
-
-  <footer class="site-footer">
-    <p>Hội An Showcase • Built Step by Step</p>
-  </footer>
 
   <script src="script.js"></script>
 </body>
