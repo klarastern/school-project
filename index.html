@@ -89,12 +89,115 @@
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
 
-      <div class="stage-center content-panel">
-        <!-- EDIT SLIDE 02 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
-        <span class="chapter-tag">02 / GIỚI THIỆU CHUNG</span>
-        <h2>Giới Thiệu Chung Về Hội An</h2>
-        <p>Khung nội dung tổng quan về vị trí, không gian đô thị cổ và giá trị di sản Hội An.</p>
-        <!-- <img src="assets/slide-02.jpg" alt="Giới thiệu chung về Hội An" class="slide-media" /> -->
+      <div class="s02-wrapper">
+        <!-- =====================================================
+             PART A: TOP SPLIT IMAGE + TEXT CAROUSEL (< > ARROWS)
+             ===================================================== -->
+        <div class="s02-banner">
+          <button type="button" class="s02-arrow s02-prev" aria-label="Trang trước">&#10094;</button>
+
+          <div class="s02-slides">
+            <!-- BANNER CARD 1 (ACTIVE BY DEFAULT) — EDIT IMAGE, TEXT & LINK -->
+            <article class="s02-card is-current">
+              <div class="s02-media">
+                <!-- EDIT IMAGE 1 PATH HERE -->
+                <img src="assets/overview-1.jpg" alt="Toàn cảnh phố cổ Hội An" />
+              </div>
+              <div class="s02-info">
+                <span class="chapter-tag">02 / GIỚI THIỆU CHUNG</span>
+                <h2>Đô Thị Cổ Bên Bờ Sông Thu Bồn</h2>
+                <p>
+                  Nằm ở hạ lưu sông Thu Bồn thuộc tỉnh Quảng Nam, Hội An từng là thương cảng quốc tế sầm uất bậc nhất Đông Nam Á từ thế kỷ XVI–XVII.
+                </p>
+                <!-- EDIT OPTIONAL LINK 1 HERE (OR DELETE <a> IF NOT NEEDED) -->
+                <a href="#sec-03" class="s02-card-link">Khám phá lịch sử &rarr;</a>
+              </div>
+            </article>
+
+            <!-- BANNER CARD 2 — EDIT IMAGE, TEXT & LINK -->
+            <article class="s02-card">
+              <div class="s02-media">
+                <!-- EDIT IMAGE 2 PATH HERE -->
+                <img src="assets/overview-2.jpg" alt="Di sản văn hóa thế giới UNESCO" />
+              </div>
+              <div class="s02-info">
+                <span class="chapter-tag">02 / DI SẢN UNESCO</span>
+                <h2>Di Sản Văn Hóa Thế Giới (1999)</h2>
+                <p>
+                  Được UNESCO công nhận năm 1999 nhờ bảo tồn gần như nguyên vẹn hơn một nghìn di tích kiến trúc phố, nhà cổ, hội quán và đình chùa.
+                </p>
+                <a href="#sec-04" class="s02-card-link">Xem kiến trúc &rarr;</a>
+              </div>
+            </article>
+
+            <!-- BANNER CARD 3 — EDIT IMAGE, TEXT & LINK (COPY THIS <article> TO ADD MORE) -->
+            <article class="s02-card">
+              <div class="s02-media">
+                <!-- EDIT IMAGE 3 PATH HERE -->
+                <img src="assets/overview-3.jpg" alt="Nhịp sống phố cổ về đêm" />
+              </div>
+              <div class="s02-info">
+                <span class="chapter-tag">02 / GIAO THOA VĂN HÓA</span>
+                <h2>Nơi Gặp Gỡ Đông — Tây</h2>
+                <p>
+                  Sự hòa quyện giữa văn hóa bản địa Việt Nam cùng dấu ấn Nhật Bản, Trung Hoa và phương Tây tạo nên bản sắc độc đáo không nơi nào có được.
+                </p>
+                <a href="#sec-08" class="s02-card-link">Tìm hiểu văn hóa &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="s02-arrow s02-next" aria-label="Trang sau">&#10095;</button>
+
+          <!-- INDICATOR DIAMONDS (MATCHES NUMBER OF CARDS ABOVE) -->
+          <div class="s02-indicators" role="tablist" aria-label="Chọn thẻ giới thiệu">
+            <button type="button" class="s02-ind is-current" data-index="0" aria-label="Thẻ 1"></button>
+            <button type="button" class="s02-ind" data-index="1" aria-label="Thẻ 2"></button>
+            <button type="button" class="s02-ind" data-index="2" aria-label="Thẻ 3"></button>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             PART B: BOTTOM NEWS / ARTICLES SECTION
+             ===================================================== -->
+        <div class="s02-news-box">
+          <div class="s02-news-bar">
+            <!-- EDIT SECTION HEADLINE TAB HERE -->
+            <span class="s02-news-heading">Tin Tức &amp; Tư Liệu</span>
+            <!-- EDIT "MORE" LINK HERE -->
+            <a href="https://hoianworldheritage.org.vn" target="_blank" rel="noopener" class="s02-news-more">Xem thêm &rarr;</a>
+          </div>
+
+          <div class="s02-news-grid">
+            <!-- NEWS ITEM 1 — EDIT LINK, DATE, TAG, HEADLINE & SUMMARY -->
+            <a href="https://example.com" target="_blank" rel="noopener" class="s02-news-item">
+              <time class="s02-news-date">2026-12-08</time>
+              <h3 class="s02-news-title"><span>[TƯ LIỆU]</span> Phố cổ Hội An — Dấu ấn thương cảng quốc tế</h3>
+              <p class="s02-news-desc">Tổng hợp tư liệu lịch sử và giá trị bảo tồn kiến trúc đô thị cổ tại Quảng Nam...</p>
+            </a>
+
+            <!-- NEWS ITEM 2 — EDIT LINK, DATE, TAG, HEADLINE & SUMMARY -->
+            <a href="https://example.com" target="_blank" rel="noopener" class="s02-news-item">
+              <time class="s02-news-date">2026-12-06</time>
+              <h3 class="s02-news-title"><span>[DI SẢN]</span> 27 năm Hội An được UNESCO vinh danh</h3>
+              <p class="s02-news-desc">Hành trình gìn giữ không gian sống và phát triển du lịch bền vững của người dân phố Hội...</p>
+            </a>
+
+            <!-- NEWS ITEM 3 — EDIT LINK, DATE, TAG, HEADLINE & SUMMARY -->
+            <a href="https://example.com" target="_blank" rel="noopener" class="s02-news-item">
+              <time class="s02-news-date">2026-12-02</time>
+              <h3 class="s02-news-title"><span>[VĂN HÓA]</span> Đêm rằm phố cổ và nghệ thuật bài chòi</h3>
+              <p class="s02-news-desc">Những nét sinh hoạt cộng đồng đặc sắc làm nên sức sống riêng cho Hội An mỗi tối...</p>
+            </a>
+
+            <!-- NEWS ITEM 4 — EDIT LINK, DATE, TAG, HEADLINE & SUMMARY -->
+            <a href="https://example.com" target="_blank" rel="noopener" class="s02-news-item">
+              <time class="s02-news-date">2026-11-28</time>
+              <h3 class="s02-news-title"><span>[KHÁM PHÁ]</span> Toàn cảnh không gian kiến trúc Hội An</h3>
+              <p class="s02-news-desc">Góc nhìn tổng quan về hệ thống di tích, nhà cổ và cảnh quan sông nước Thu Bồn...</p>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
     <!-- >>> [SLIDE 02 END] <<< -->

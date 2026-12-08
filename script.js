@@ -58,6 +58,26 @@ const slide01El = document.getElementById('sec-01');
 
 /* --- [SLIDE 02 SCRIPT HOOK] --- */
 const slide02El = document.getElementById('sec-02');
+if (slide02El) {
+  const s02Cards = slide02El.querySelectorAll('.s02-card');
+  const s02Inds = slide02El.querySelectorAll('.s02-ind');
+  const s02Prev = slide02El.querySelector('.s02-prev');
+  const s02Next = slide02El.querySelector('.s02-next');
+  let s02Current = 0;
+
+  const showS02Card = (index) => {
+    if (!s02Cards.length) return;
+    s02Current = (index + s02Cards.length) % s02Cards.length;
+    s02Cards.forEach((card, i) => card.classList.toggle('is-current', i === s02Current));
+    s02Inds.forEach((dot, i) => dot.classList.toggle('is-current', i === s02Current));
+  };
+
+  if (s02Prev) s02Prev.addEventListener('click', () => showS02Card(s02Current - 1));
+  if (s02Next) s02Next.addEventListener('click', () => showS02Card(s02Current + 1));
+  s02Inds.forEach((dot, i) => {
+    dot.addEventListener('click', () => showS02Card(i));
+  });
+}
 /* --- [END SLIDE 02 SCRIPT HOOK] --- */
 
 /* --- [SLIDE 03 SCRIPT HOOK] --- */
