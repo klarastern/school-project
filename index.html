@@ -1,51 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hội An — Paper &amp; Lantern Chronicles</title>
+  <!-- EDIT BROWSER TAB TITLE HERE -->
+  <title>Hội An — Hành Trình Di Sản</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- EDIT FONTS HERE (Vietnamese-ready Serif + Sans) -->
+  <!-- EDIT FONTS HERE (Vietnamese-ready Serif + Sans) -->
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap"
     rel="stylesheet"
-  />  <link rel="stylesheet" href="style.css" />
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-loading">
 
   <!-- =========================================================
-       [C: SYSTEM / SHELL] HEADER & CHAPTER DOTS (SHARED)
+       [SECTOR 00: SHARED HEADER & CHAPTER DOTS]
        ========================================================= -->
-<header class="site-header">
+  <header class="site-header">
     <!-- EDIT TOP-LEFT GROUP NAME HERE -->
-    <a href="#sec-01" class="brand">TÊN NHÓM CỦA BẠN</a>
+    <a href="#sec-01" class="brand">TÊN NHÓM</a>
 
-    <!-- EDIT TOP-RIGHT NAVIGATION LINKS HERE -->
-    <nav class="site-nav" aria-label="Primary Sections">
+    <!-- EDIT TOP-RIGHT NAV LINKS HERE -->
+    <nav class="site-nav" aria-label="Điều hướng chính">
       <a href="#sec-01">01 Mở Đầu</a>
-      <a href="#sec-02">02 Chùa Cầu</a>
-      <a href="#sec-03">03 Phố Cổ</a>
-      <a href="#sec-04">04 Sông Hoài</a>
+      <a href="#sec-02">02 Tổng Quan</a>
+      <a href="#sec-08">08 Văn Hóa</a>
+      <a href="#sec-09">09 Trải Nghiệm</a>
       <a href="#sec-10">10 Liên Hệ</a>
     </nav>
   </header>
-  <aside class="chapter-dots" aria-label="Section Navigation">
-    <button class="dot is-active" data-target="sec-01" aria-label="Section 1"></button>
-    <button class="dot" data-target="sec-02" aria-label="Section 2"></button>
-    <button class="dot" data-target="sec-03" aria-label="Section 3"></button>
-    <button class="dot" data-target="sec-04" aria-label="Section 4"></button>
-    <button class="dot" data-target="sec-05" aria-label="Section 5"></button>
-    <button class="dot" data-target="sec-06" aria-label="Section 6"></button>
-    <button class="dot" data-target="sec-07" aria-label="Section 7"></button>
-    <button class="dot" data-target="sec-08" aria-label="Section 8"></button>
-    <button class="dot" data-target="sec-09" aria-label="Section 9"></button>
-    <button class="dot" data-target="sec-10" aria-label="Section 10 Contact"></button>
+
+  <aside class="chapter-dots" aria-label="Điều hướng từng slide">
+    <button class="dot is-active" data-target="sec-01" aria-label="Slide 01"></button>
+    <button class="dot" data-target="sec-02" aria-label="Slide 02"></button>
+    <button class="dot" data-target="sec-03" aria-label="Slide 03"></button>
+    <button class="dot" data-target="sec-04" aria-label="Slide 04"></button>
+    <button class="dot" data-target="sec-05" aria-label="Slide 05"></button>
+    <button class="dot" data-target="sec-06" aria-label="Slide 06"></button>
+    <button class="dot" data-target="sec-07" aria-label="Slide 07"></button>
+    <button class="dot" data-target="sec-08" aria-label="Slide 08"></button>
+    <button class="dot" data-target="sec-09" aria-label="Slide 09"></button>
+    <button class="dot" data-target="sec-10" aria-label="Slide 10"></button>
   </aside>
+  <!-- --- [END SECTOR 00] --- -->
 
   <main class="snap-container" id="snap-container">
 
-<!-- >>> [SLIDE 01 START] <<< -->
+    <!-- >>> [SLIDE 01 START — MỞ ĐẦU] <<< -->
     <section class="stage-section hero-stage slide-01" id="sec-01">
       <div class="stage-bg bg-hero"></div>
       <div class="paper-prop prop-left prop-lanterns" aria-hidden="true">
@@ -57,173 +62,164 @@
         <div class="lantern l4"></div>
       </div>
 
-      <!-- EDIT ALL 4 MIDDLE TEXT ITEMS FOR SLIDE 01 HERE -->
       <div class="stage-center">
-        <!-- 1. Eyebrow tag -->
-        <p class="eyebrow intro-item" style="--i: 0">01 / KHỞI ĐẦU</p>
-
-        <!-- 2. Main Hero Title -->
-        <h1 class="hero-title intro-item" style="--i: 1">Nơi Đèn Lồng Trôi &amp; Thời Gian Lắng Đọng</h1>
-
-        <!-- 3. Subtitle / Lead Paragraph -->
+        <!-- EDIT SLIDE 01 EYEBROW HERE -->
+        <p class="eyebrow intro-item" style="--i: 0">01 / MỞ ĐẦU</p>
+        <!-- EDIT SLIDE 01 MAIN HEADING HERE -->
+        <h1 class="hero-title intro-item" style="--i: 1">Hội An — Dấu Ấn Thời Gian</h1>
+        <!-- EDIT SLIDE 01 LEAD TEXT HERE -->
         <p class="hero-lead intro-item" style="--i: 2">
-          Mười chương không gian di sản Hội An đang chờ đón—từ kiến trúc cổ kính đến trang thông tin liên hệ.
+          Mười khung hình khám phá di sản phố cổ—từ tổng quan, lịch sử, kiến trúc đến trải nghiệm thực tế.
         </p>
-
-        <!-- 4. Action Button Text -->
+        <!-- EDIT SLIDE 01 BUTTON LINK & TEXT HERE -->
         <div class="intro-item" style="--i: 3">
-          <a href="#sec-02" class="cta-btn">Bắt Đầu Hành Trình</a>
+          <a href="#sec-02" class="cta-btn">Bắt Đầu Khám Phá</a>
         </div>
       </div>
     </section>
     <!-- >>> [SLIDE 01 END] <<< -->
-    <!-- >>> [SLIDE 02 START] <<< -->
+
+    <!-- >>> [SLIDE 02 START — GIỚI THIỆU CHUNG VỀ HỘI AN] <<< -->
     <section class="stage-section slide-02" id="sec-02">
-      <div class="stage-bg bg-bridge"></div>
-      <div class="paper-prop prop-left" aria-hidden="true">
-        <svg viewBox="0 0 320 500" class="cutout-svg">
-          <path d="M-20,170 Q130,130 260,195 L230,225 L-20,225 Z" fill="#2a2118" />
-          <path d="M-20,210 Q150,165 300,240 L270,265 L-20,265 Z" fill="#3d2e20" />
-          <rect x="30" y="265" width="22" height="235" fill="#241b13" />
-          <rect x="140" y="265" width="22" height="235" fill="#2d2218" />
-        </svg>
-      </div>
-      <div class="paper-prop prop-right" aria-hidden="true">
-        <svg viewBox="0 0 320 500" class="cutout-svg">
-          <path d="M340,150 Q180,115 40,185 L70,215 L340,215 Z" fill="#261d15" />
-          <path d="M340,195 Q160,155 15,230 L45,255 L340,255 Z" fill="#3b2c1e" />
-          <rect x="160" y="255" width="22" height="245" fill="#2d2218" />
-          <rect x="265" y="255" width="22" height="245" fill="#211811" />
-        </svg>
-      </div>
+      <div class="stage-bg bg-base"></div>
+      <div class="paper-prop prop-left" aria-hidden="true"></div>
+      <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">02 / SPACE</span>
-        <h2>Chùa Cầu (Japanese Covered Bridge)</h2>
-        <p>Base section 02—ready for custom wording, props, and details later.</p>
+        <!-- EDIT SLIDE 02 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">02 / GIỚI THIỆU CHUNG</span>
+        <h2>Giới Thiệu Chung Về Hội An</h2>
+        <p>Khung nội dung tổng quan về vị trí, không gian đô thị cổ và giá trị di sản Hội An.</p>
+        <!-- <img src="assets/slide-02.jpg" alt="Giới thiệu chung về Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 02 END] <<< -->
 
-    <!-- >>> [SLIDE 03 START] <<< -->
+    <!-- >>> [SLIDE 03 START — LỊCH SỬ] <<< -->
     <section class="stage-section slide-03" id="sec-03">
-      <div class="stage-bg bg-houses"></div>
-      <div class="paper-prop prop-left" aria-hidden="true">
-        <svg viewBox="0 0 340 540" class="cutout-svg">
-          <polygon points="-20,120 180,70 250,150 -20,150" fill="#5e3219" />
-          <rect x="-20" y="150" width="240" height="390" fill="#b88428" />
-          <polygon points="-20,295 275,295 255,320 -20,320" fill="#472411" />
-        </svg>
-      </div>
-      <div class="paper-prop prop-right" aria-hidden="true">
-        <svg viewBox="0 0 340 540" class="cutout-svg">
-          <polygon points="360,100 150,55 85,140 360,140" fill="#542c16" />
-          <rect x="115" y="140" width="245" height="400" fill="#a87622" />
-          <polygon points="360,290 65,290 85,315 360,315" fill="#422110" />
-        </svg>
-      </div>
+      <div class="stage-bg bg-base"></div>
+      <div class="paper-prop prop-left" aria-hidden="true"></div>
+      <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">03 / SPACE</span>
-        <h2>Ancient Ochre Shophouses</h2>
-        <p>Base section 03—ready for custom wording, props, and details later.</p>
+        <!-- EDIT SLIDE 03 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">03 / LỊCH SỬ</span>
+        <h2>Lịch Sử Hình Thành &amp; Phát Triển</h2>
+        <p>Khung nội dung về thương cảng quốc tế xưa và các giai đoạn lịch sử của Hội An.</p>
+        <!-- <img src="assets/slide-03.jpg" alt="Lịch sử Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 03 END] <<< -->
 
-    <!-- >>> [SLIDE 04 START] <<< -->
+    <!-- >>> [SLIDE 04 START — KIẾN TRÚC] <<< -->
     <section class="stage-section slide-04" id="sec-04">
-      <div class="stage-bg bg-river"></div>
-      <div class="paper-prop prop-left" aria-hidden="true">
-        <svg viewBox="0 0 320 500" class="cutout-svg">
-          <path d="M-30,410 Q140,425 270,375 Q210,455 -30,460 Z" fill="#291d14" />
-        </svg>
-      </div>
-      <div class="paper-prop prop-right" aria-hidden="true">
-        <svg viewBox="0 0 320 500" class="cutout-svg">
-          <path d="M350,415 Q180,430 50,380 Q110,460 350,465 Z" fill="#291d14" />
-        </svg>
-      </div>
+      <div class="stage-bg bg-base"></div>
+      <div class="paper-prop prop-left" aria-hidden="true"></div>
+      <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">04 / SPACE</span>
-        <h2>Hoài River Lantern Waters</h2>
-        <p>Base section 04—ready for custom wording, props, and details later.</p>
+        <!-- EDIT SLIDE 04 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">04 / KIẾN TRÚC</span>
+        <h2>Kiến Trúc Phố Cổ</h2>
+        <p>Khung nội dung về kiến trúc nhà cổ, mái ngói âm dương, hội quán và cầu ngói.</p>
+        <!-- <img src="assets/slide-04.jpg" alt="Kiến trúc Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 04 END] <<< -->
 
-    <!-- >>> [SLIDE 05 START] <<< -->
+    <!-- >>> [SLIDE 05 START — ĐỊA ĐIỂM] <<< -->
     <section class="stage-section slide-05" id="sec-05">
       <div class="stage-bg bg-base"></div>
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">05 / SPACE</span>
-        <h2>Section 05 Placeholder</h2>
-        <p>Base section 05—same layout &amp; side-prop slot ready for your content later.</p>
+        <!-- EDIT SLIDE 05 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">05 / ĐỊA ĐIỂM</span>
+        <h2>Địa Điểm Tiêu Biểu</h2>
+        <p>Khung nội dung giới thiệu các địa điểm nổi bật tại Hội An và khu vực lân cận.</p>
+        <!-- <img src="assets/slide-05.jpg" alt="Địa điểm Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 05 END] <<< -->
 
-    <!-- >>> [SLIDE 06 START] <<< -->
+    <!-- >>> [SLIDE 06 START — KINH TẾ] <<< -->
     <section class="stage-section slide-06" id="sec-06">
       <div class="stage-bg bg-base"></div>
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">06 / SPACE</span>
-        <h2>Section 06 Placeholder</h2>
-        <p>Base section 06—same layout &amp; side-prop slot ready for your content later.</p>
+        <!-- EDIT SLIDE 06 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">06 / KINH TẾ</span>
+        <h2>Kinh Tế &amp; Làng Nghề</h2>
+        <p>Khung nội dung về hoạt động du lịch, dịch vụ và các làng nghề truyền thống.</p>
+        <!-- <img src="assets/slide-06.jpg" alt="Kinh tế Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 06 END] <<< -->
 
-    <!-- >>> [SLIDE 07 START] <<< -->
+    <!-- >>> [SLIDE 07 START — ẨM THỰC] <<< -->
     <section class="stage-section slide-07" id="sec-07">
       <div class="stage-bg bg-base"></div>
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">07 / SPACE</span>
-        <h2>Section 07 Placeholder</h2>
-        <p>Base section 07—same layout &amp; side-prop slot ready for your content later.</p>
+        <!-- EDIT SLIDE 07 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">07 / ẨM THỰC</span>
+        <h2>Ẩm Thực Hội An</h2>
+        <p>Khung nội dung về các món đặc sản và nét đặc sắc ẩm thực phố cổ.</p>
+        <!-- <img src="assets/slide-07.jpg" alt="Ẩm thực Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 07 END] <<< -->
 
-    <!-- >>> [SLIDE 08 START] <<< -->
+    <!-- >>> [SLIDE 08 START — VĂN HÓA] <<< -->
     <section class="stage-section slide-08" id="sec-08">
       <div class="stage-bg bg-base"></div>
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">08 / SPACE</span>
-        <h2>Section 08 Placeholder</h2>
-        <p>Base section 08—same layout &amp; side-prop slot ready for your content later.</p>
+        <!-- EDIT SLIDE 08 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">08 / VĂN HÓA</span>
+        <h2>Văn Hóa &amp; Đời Sống</h2>
+        <p>Khung nội dung về lễ hội, tín ngưỡng, đèn lồng và bản sắc văn hóa Hội An.</p>
+        <!-- <img src="assets/slide-08.jpg" alt="Văn hóa Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 08 END] <<< -->
 
-    <!-- >>> [SLIDE 09 START] <<< -->
+    <!-- >>> [SLIDE 09 START — TRẢI NGHIỆM THỰC TẾ] <<< -->
     <section class="stage-section slide-09" id="sec-09">
       <div class="stage-bg bg-base"></div>
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
+
       <div class="stage-center content-panel">
-        <span class="chapter-tag">09 / SPACE</span>
-        <h2>Section 09 Placeholder</h2>
-        <p>Base section 09—final showcase space before the black contact page.</p>
+        <!-- EDIT SLIDE 09 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
+        <span class="chapter-tag">09 / TRẢI NGHIỆM THỰC TẾ</span>
+        <h2>Trải Nghiệm Thực Tế</h2>
+        <p>Khung nội dung dành cho các hoạt động trải nghiệm thực tế (sẽ dựng bố cục cột kiểu Where Winds Meet).</p>
+        <!-- <img src="assets/slide-09.jpg" alt="Trải nghiệm thực tế Hội An" class="slide-media" /> -->
       </div>
     </section>
     <!-- >>> [SLIDE 09 END] <<< -->
 
-    <!-- >>> [SLIDE 10 START — BLACK CONTACTS] <<< -->
+    <!-- >>> [SLIDE 10 START — LIÊN HỆ] <<< -->
     <section class="stage-section contact-stage slide-10" id="sec-10">
       <div class="stage-bg bg-contact"></div>
+
       <div class="stage-center contact-panel">
-        <span class="chapter-tag">10 / CONTACTS</span>
-        <h2>Contact &amp; Project Info</h2>
+        <!-- EDIT SLIDE 10 CONTACT HEADING & SUBTEXT HERE -->
+        <span class="chapter-tag">10 / LIÊN HỆ</span>
+        <h2>Thông Tin &amp; Liên Hệ</h2>
         <p class="contact-sub">
-          Black finale section—add your email, school project credits, or social links here later.
+          Trang kết màu đen—cập nhật thông tin nhóm thực hiện hoặc liên kết tại đây.
         </p>
+
+        <!-- EDIT SLIDE 10 CONTACT LINKS HERE -->
         <div class="contact-links">
           <a href="mailto:your-email@example.com" class="contact-item">Email</a>
           <a href="https://github.com/klarastern" target="_blank" rel="noopener" class="contact-item">GitHub</a>

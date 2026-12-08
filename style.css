@@ -9,6 +9,8 @@
   --terracotta: #c85832;
   --text: #f5efe6;
   --muted: #b3a99c;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -23,7 +25,7 @@ body {
   overflow: hidden;
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.65;
 }
 
@@ -41,10 +43,10 @@ body {
 }
 
 .brand {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.45rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   color: var(--gold);
   text-decoration: none;
 }
@@ -59,7 +61,7 @@ body {
   color: var(--muted);
   text-decoration: none;
   font-size: 0.88rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   transition: color 0.25s ease;
 }
 
@@ -141,7 +143,7 @@ body {
 .chapter-tag {
   display: inline-block;
   font-size: 0.78rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 1rem;
@@ -165,14 +167,24 @@ body {
 }
 
 .content-panel h2 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.15;
   margin-bottom: 1rem;
 }
 
 .content-panel p {
   color: var(--muted);
   font-size: 1.02rem;
+}
+
+.slide-media {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem auto 0;
+  border-radius: 4px;
 }
 
 .paper-prop {
@@ -221,15 +233,15 @@ body {
 /* --- [END SECTOR 00] --- */
 
 
-/* --- [SLIDE 01: OPENING HERO] --- */
+/* --- [SLIDE 01: MỞ ĐẦU] --- */
 .slide-01 .bg-hero {
   background: radial-gradient(circle at 50% 38%, rgba(227, 175, 84, 0.2), #0b0a09 65%);
 }
 
 .slide-01 .hero-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(2.4rem, 5.5vw, 4.3rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.8vw, 4.6rem);
+  font-weight: 700;
   line-height: 1.12;
   margin-bottom: 1.25rem;
 }
@@ -248,7 +260,7 @@ body {
   background: rgba(227, 175, 84, 0.08);
   text-decoration: none;
   font-size: 0.88rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
@@ -322,55 +334,47 @@ body.is-ready .slide-01 .intro-item {
 /* --- [END SLIDE 01] --- */
 
 
-/* --- [SLIDE 02: CHÙA CẦU] --- */
-.slide-02 .bg-bridge {
-  background: radial-gradient(circle at 50% 50%, rgba(164, 125, 72, 0.16), #0d0c0a 70%);
-}
+/* --- [SLIDE 02: GIỚI THIỆU CHUNG] --- */
+.slide-02 {}
 /* --- [END SLIDE 02] --- */
 
 
-/* --- [SLIDE 03: ANCIENT OCHRE SHOPHOUSES] --- */
-.slide-03 .bg-houses {
-  background: radial-gradient(circle at 50% 45%, rgba(214, 152, 48, 0.22), #120e09 70%);
-}
+/* --- [SLIDE 03: LỊCH SỬ] --- */
+.slide-03 {}
 /* --- [END SLIDE 03] --- */
 
 
-/* --- [SLIDE 04: HOÀI RIVER LANTERN WATERS] --- */
-.slide-04 .bg-river {
-  background:
-    radial-gradient(circle at 50% 80%, rgba(227, 175, 84, 0.18), transparent 50%),
-    linear-gradient(to bottom, #090b10, #13100d);
-}
+/* --- [SLIDE 04: KIẾN TRÚC] --- */
+.slide-04 {}
 /* --- [END SLIDE 04] --- */
 
 
-/* --- [SLIDE 05: BASE SPACE] --- */
+/* --- [SLIDE 05: ĐỊA ĐIỂM] --- */
 .slide-05 {}
 /* --- [END SLIDE 05] --- */
 
 
-/* --- [SLIDE 06: BASE SPACE] --- */
+/* --- [SLIDE 06: KINH TẾ] --- */
 .slide-06 {}
 /* --- [END SLIDE 06] --- */
 
 
-/* --- [SLIDE 07: BASE SPACE] --- */
+/* --- [SLIDE 07: ẨM THỰC] --- */
 .slide-07 {}
 /* --- [END SLIDE 07] --- */
 
 
-/* --- [SLIDE 08: BASE SPACE] --- */
+/* --- [SLIDE 08: VĂN HÓA] --- */
 .slide-08 {}
 /* --- [END SLIDE 08] --- */
 
 
-/* --- [SLIDE 09: BASE SPACE] --- */
+/* --- [SLIDE 09: TRẢI NGHIỆM THỰC TẾ] --- */
 .slide-09 {}
 /* --- [END SLIDE 09] --- */
 
 
-/* --- [SLIDE 10: BLACK CONTACTS FINALE] --- */
+/* --- [SLIDE 10: LIÊN HỆ] --- */
 .slide-10 .bg-contact {
   background: #000000;
 }
@@ -392,8 +396,10 @@ body.is-ready .slide-01 .intro-item {
 }
 
 .slide-10 .contact-panel h2 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
   margin-bottom: 0.9rem;
 }
 
