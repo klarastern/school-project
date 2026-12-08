@@ -441,20 +441,23 @@ body.is-ready .slide-01 .intro-item {
 }
 
 .slide-02 .s02-card-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.82rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold-light);
   text-decoration: none;
   border-bottom: 1px solid rgba(227, 175, 84, 0.45);
-  padding-bottom: 2px;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  padding-bottom: 3px;
+  transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
 }
 
 .slide-02 .s02-card-link:hover {
   color: #ffffff;
   border-color: var(--gold);
+  gap: 0.6rem;
 }
 
 /* Left / Right Arrows */
@@ -514,13 +517,15 @@ body.is-ready .slide-01 .intro-item {
   transform: rotate(45deg) scale(1.2);
 }
 
-/* Bottom News / Articles Box */
+/* Bottom News / Articles Box (Fixed Right Edge Containment) */
 .slide-02 .s02-news-box {
   background: rgba(14, 12, 10, 0.86);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(227, 175, 84, 0.2);
   padding: 0.9rem 1.4rem 1.1rem;
   text-align: left;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .slide-02 .s02-news-bar {
@@ -557,20 +562,25 @@ body.is-ready .slide-01 .intro-item {
 
 .slide-02 .s02-news-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.75rem 1.8rem;
+  width: 100%;
 }
 
 .slide-02 .s02-news-item {
   display: block;
+  min-width: 0;
+  max-width: 100%;
   text-decoration: none;
-  padding: 0.3rem 0.45rem;
-  border-radius: 4px;
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  padding: 0.35rem 0.55rem;
+  border-left: 2px solid transparent;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .slide-02 .s02-news-item:hover {
-  background: rgba(227, 175, 84, 0.07);
+  background: rgba(227, 175, 84, 0.08);
+  border-left-color: var(--gold);
   transform: translateX(3px);
 }
 
@@ -589,6 +599,11 @@ body.is-ready .slide-01 .intro-item {
   overflow: hidden;
   text-overflow: ellipsis;
   margin-bottom: 0.15rem;
+  transition: color 0.25s ease;
+}
+
+.slide-02 .s02-news-item:hover .s02-news-title {
+  color: var(--gold-light);
 }
 
 .slide-02 .s02-news-title span {
