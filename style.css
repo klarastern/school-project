@@ -987,7 +987,323 @@ body.is-ready .slide-01 .intro-item {
 
 
 /* --- [SLIDE 04: KIẾN TRÚC] --- */
-.slide-04 {}
+.slide-04 .s04-wrapper {
+  position: relative;
+  z-index: 10;
+  width: min(1100px, 94vw);
+  max-height: 86vh;
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.slide-04.is-active .s04-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Main Split Showcase */
+.slide-04 .s04-stage {
+  position: relative;
+  min-height: 360px;
+}
+
+.slide-04 .s04-panel {
+  display: none;
+  grid-template-columns: 0.92fr 1.18fr;
+  gap: 1.75rem;
+  align-items: center;
+  animation: s04FadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-04 .s04-panel.is-current {
+  display: grid;
+}
+
+@keyframes s04FadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-04 .s04-left {
+  text-align: left;
+}
+
+.slide-04 .s04-left .chapter-tag {
+  margin-bottom: 0.4rem;
+}
+
+.slide-04 .s04-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.slide-04 .s04-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  margin-bottom: 1.05rem;
+}
+
+/* Small Video Preview Box on Left */
+.slide-04 .s04-thumb-btn {
+  position: relative;
+  width: 196px;
+  height: 112px;
+  padding: 0;
+  border: 1px solid rgba(227, 175, 84, 0.45);
+  background: rgba(15, 13, 11, 0.9);
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.slide-04 .s04-thumb-btn:hover {
+  transform: scale(1.03);
+  border-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+.slide-04 .s04-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.72);
+}
+
+.slide-04 .s04-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(11, 10, 9, 0.78);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.slide-04 .s04-thumb-btn:hover .s04-play-icon {
+  background: var(--gold);
+  color: #0b0a09;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Large Right Artwork / Feature Image */
+.slide-04 .s04-right {
+  position: relative;
+  height: 335px;
+  border: 1px solid rgba(227, 175, 84, 0.28);
+  background: rgba(15, 13, 11, 0.65);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.slide-04 .s04-feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-04 .s04-panel.is-current:hover .s04-feature-img {
+  transform: scale(1.03);
+}
+
+/* Bottom Selector Strip (WWM Style) */
+.slide-04 .s04-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+
+.slide-04 .s04-tab {
+  position: relative;
+  height: 64px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 16, 14, 0.85);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.slide-04 .s04-tab img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.slide-04 .s04-tab span {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0.25rem 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(transparent, rgba(11, 10, 9, 0.88));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slide-04 .s04-tab:hover {
+  border-color: rgba(227, 175, 84, 0.65);
+  transform: translateY(-2px);
+}
+
+.slide-04 .s04-tab:hover img {
+  opacity: 0.55;
+  transform: scale(1.05);
+}
+
+.slide-04 .s04-tab.is-current {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(227, 175, 84, 0.35);
+  transform: translateY(-3px);
+}
+
+.slide-04 .s04-tab.is-current img {
+  opacity: 0.65;
+}
+
+.slide-04 .s04-tab.is-current span {
+  color: var(--gold-light);
+}
+
+/* Expanded Video Modal + Little Exit Button Under Video */
+.slide-04 .s04-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-04 .s04-modal.is-open {
+  display: flex;
+}
+
+.slide-04 .s04-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 5, 5, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+.slide-04 .s04-modal-box {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  animation: s04ModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes s04ModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.slide-04 .s04-video {
+  width: 100%;
+  max-height: 62vh;
+  background: #000;
+  border: 1px solid rgba(227, 175, 84, 0.5);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+}
+
+.slide-04 .s04-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(16, 14, 12, 0.88);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.slide-04 .s04-close-btn:hover {
+  background: var(--gold);
+  color: #0b0a09;
+  border-color: var(--gold);
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .slide-04 .s04-panel {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .slide-04 .s04-right {
+    height: 165px;
+  }
+
+  .slide-04 .s04-thumb-btn {
+    width: 150px;
+    height: 86px;
+  }
+
+  .slide-04 .s04-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .slide-04 .s04-tab {
+    height: 46px;
+  }
+}
 /* --- [END SLIDE 04] --- */
 
 

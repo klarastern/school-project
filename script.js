@@ -120,6 +120,60 @@ if (slide03El) {
 
 /* --- [SLIDE 04 SCRIPT HOOK] --- */
 const slide04El = document.getElementById('sec-04');
+if (slide04El) {
+  const s04Panels = slide04El.querySelectorAll('.s04-panel');
+  const s04Tabs = slide04El.querySelectorAll('.s04-tab');
+  const s04Modal = slide04El.querySelector('#s04VideoModal');
+  const s04Video = slide04El.querySelector('.s04-video');
+  const s04CloseBtn = slide04El.querySelector('.s04-close-btn');
+  const s04Backdrop = slide04El.querySelector('.s04-modal-backdrop');
+  let s04Current = 0;
+
+  const setS04Item = (index) => {
+    if (!s04Panels.length) return;
+    s04Current = (index + s04Panels.length) % s04Panels.length;
+    s04Panels.forEach((panel, i) => panel.classList.toggle('is-current', i === s04Current));
+    s04Tabs.forEach((tab, i) => tab.classList.toggle('is-current', i === s04Current));
+  };
+
+  s04Tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => setS04Item(i));
+  });
+
+  const openS04Video = (panel) => {
+    if (!s04Modal || !s04Video || !panel) return;
+    const videoSrc = panel.getAttribute('data-video') || '';
+    const posterSrc = panel.getAttribute('data-poster') || '';
+    if (posterSrc) s04Video.setAttribute('poster', posterSrc);
+    s04Video.src = videoSrc;
+    s04Modal.classList.add('is-open');
+    s04Modal.setAttribute('aria-hidden', 'false');
+    if (videoSrc) {
+      s04Video.play().catch(() => {});
+    }
+  };
+
+  const closeS04Video = () => {
+    if (!s04Modal || !s04Video) return;
+    s04Video.pause();
+    s04Video.removeAttribute('src');
+    s04Video.load();
+    s04Modal.classList.remove('is-open');
+    s04Modal.setAttribute('aria-hidden', 'true');
+  };
+
+  slide04El.querySelectorAll('.s04-thumb-btn').forEach((btn, i) => {
+    btn.addEventListener('click', () => openS04Video(s04Panels[i]));
+  });
+
+  if (s04CloseBtn) s04CloseBtn.addEventListener('click', closeS04Video);
+  if (s04Backdrop) s04Backdrop.addEventListener('click', closeS04Video);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && s04Modal && s04Modal.classList.contains('is-open')) {
+      closeS04Video();
+    }
+  });
+}
 /* --- [END SLIDE 04 SCRIPT HOOK] --- */
 
 /* --- [SLIDE 05 SCRIPT HOOK] --- */
