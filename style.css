@@ -987,6 +987,24 @@ body.is-ready .slide-01 .intro-item {
 
 
 /* --- [SLIDE 04: KIẾN TRÚC] --- */
+.slide-04 .stage-bg,
+.slide-04 .bg-base {
+  background-color: #161514;
+  background-image:
+    url("assets/images/NO04BG1.png"),
+    url("assets/images/NO04BG2.png"),
+    radial-gradient(circle at 68% 46%, rgba(255, 255, 255, 0.06), transparent 60%);
+  background-position:
+    top center,
+    bottom center,
+    center;
+  background-size:
+    100% auto,
+    100% auto,
+    cover;
+  background-repeat: no-repeat;
+}
+
 .slide-04 .s04-wrapper {
   position: relative;
   z-index: 10;
