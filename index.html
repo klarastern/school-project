@@ -202,18 +202,140 @@
     </section>
     <!-- >>> [SLIDE 02 END] <<< -->
 
-    <!-- >>> [SLIDE 03 START — LỊCH SỬ] <<< -->
+    <!-- >>> [SLIDE 03 START — LỊCH SỬ HÌNH THÀNH & PHÁT TRIỂN] <<< -->
     <section class="stage-section slide-03" id="sec-03">
       <div class="stage-bg bg-base"></div>
       <div class="paper-prop prop-left" aria-hidden="true"></div>
       <div class="paper-prop prop-right" aria-hidden="true"></div>
 
-      <div class="stage-center content-panel">
-        <!-- EDIT SLIDE 03 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
-        <span class="chapter-tag">03 / LỊCH SỬ</span>
-        <h2>Lịch Sử Hình Thành &amp; Phát Triển</h2>
-        <p>Khung nội dung về thương cảng quốc tế xưa và các giai đoạn lịch sử của Hội An.</p>
-        <!-- <img src="assets/slide-03.jpg" alt="Lịch sử Hội An" class="slide-media" /> -->
+      <div class="s03-wrapper">
+        <!-- HEADER -->
+        <header class="s03-header">
+          <span class="chapter-tag">03 / BIÊN NIÊN SỬ HỘI AN</span>
+          <h2>Dòng Chảy Lịch Sử Phố Hội</h2>
+        </header>
+
+        <!-- =====================================================
+             PART A: HEXI-STYLE INTERACTIVE ROADMAP PATH
+             ===================================================== -->
+        <div class="s03-roadmap" role="tablist" aria-label="Các giai đoạn lịch sử Hội An">
+          <div class="s03-track" aria-hidden="true">
+            <div class="s03-track-fill"></div>
+          </div>
+
+          <button type="button" class="s03-node is-passed is-current" data-step="0" role="tab" aria-selected="true">
+            <span class="s03-era">TK II – XV</span>
+            <span class="s03-diamond"></span>
+            <span class="s03-node-label">Cảng Thị Chăm Pa</span>
+          </button>
+
+          <button type="button" class="s03-node" data-step="1" role="tab" aria-selected="false">
+            <span class="s03-era">TK XVI – XVII</span>
+            <span class="s03-diamond"></span>
+            <span class="s03-node-label">Thương Cảng Quốc Tế</span>
+          </button>
+
+          <button type="button" class="s03-node" data-step="2" role="tab" aria-selected="false">
+            <span class="s03-era">TK XVIII – XIX</span>
+            <span class="s03-diamond"></span>
+            <span class="s03-node-label">Biến Động &amp; Lắng Đọng</span>
+          </button>
+
+          <button type="button" class="s03-node" data-step="3" role="tab" aria-selected="false">
+            <span class="s03-era">1999 – NAY</span>
+            <span class="s03-diamond"></span>
+            <span class="s03-node-label">Di Sản Thế Giới</span>
+          </button>
+        </div>
+
+        <!-- =====================================================
+             PART B: CHRONICLE STORY SCROLL (UPDATES PER NODE)
+             ===================================================== -->
+        <div class="s03-chronicle">
+          <button type="button" class="s03-step-btn s03-prev" aria-label="Giai đoạn trước">&#10094;</button>
+
+          <!-- CHAPTER 01 -->
+          <article class="s03-entry is-current">
+            <div class="s03-entry-media">
+              <!-- EDIT IMAGE PATH WHEN READY -->
+              <img src="assets/images/HoiAnOverall.jpg" alt="Cảng thị Lâm Ấp Phố thời Chăm Pa" />
+              <span class="s03-seal">CHƯƠNG I</span>
+            </div>
+            <div class="s03-entry-body">
+              <div class="s03-meta">THẾ KỶ II – XV &bull; KHỞI NGUỒN CỬA BIỂN</div>
+              <h3>Lâm Ấp Phố — Dấu Ấn Vương Quốc Chăm Pa</h3>
+              <p>
+                Trước khi mang tên Hội An, vùng hạ lưu sông Thu Bồn từng là thương cảng Đại Chiêm Hải Khẩu sầm uất của vương quốc Chăm Pa, giữ vai trò mắt xích quan trọng trên tuyến đường tơ lụa và gốm sứ trên biển.
+              </p>
+              <ul class="s03-highlights">
+                <li><strong>Vị thế chiến lược:</strong> Cửa sông sâu, kín gió, thuận lợi cho thuyền buôn trú bão và tiếp nước ngọt.</li>
+                <li><strong>Giao thương sớm:</strong> Nơi trao đổi trầm hương, kỳ nam, gốm sứ với thương nhân Ả Rập, Ấn Độ và Trung Hoa.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CHAPTER 02 -->
+          <article class="s03-entry">
+            <div class="s03-entry-media">
+              <!-- EDIT IMAGE PATH WHEN READY -->
+              <img src="assets/images/HoiAn.jpg" alt="Thương cảng Faifo thế kỷ XVI-XVII" />
+              <span class="s03-seal">CHƯƠNG II</span>
+            </div>
+            <div class="s03-entry-body">
+              <div class="s03-meta">THẾ KỶ XVI – XVII &bull; THỜI KỲ HOÀNG KIM</div>
+              <h3>Thương Cảng Faifo — Phồn Vinh Bậc Nhất Đàng Trong</h3>
+              <p>
+                Dưới thời các chúa Nguyễn mở cửa giao thương, Hội An (được người phương Tây gọi là Faifo) trở thành điểm hẹn của thuyền buôn Nhật Bản, Trung Hoa, Bồ Đào Nha và Hà Lan.
+              </p>
+              <ul class="s03-highlights">
+                <li><strong>Phố Nhật &amp; Phố Khách:</strong> Hình thành các khu định cư riêng của thương nhân Nhật Bản (Châu Ấn Thuyền) và người Hoa.</li>
+                <li><strong>Phồn hoa đô hội:</strong> Từng được ví như một trong những thương cảng nhộn nhịp nhất Đông Nam Á.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CHAPTER 03 -->
+          <article class="s03-entry">
+            <div class="s03-entry-media">
+              <!-- EDIT IMAGE PATH WHEN READY -->
+              <img src="assets/images/NO01BG.jpg" alt="Phố cổ Hội An thế kỷ XVIII-XIX" />
+              <span class="s03-seal">CHƯƠNG III</span>
+            </div>
+            <div class="s03-entry-body">
+              <div class="s03-meta">THẾ KỶ XVIII – XIX &bull; CHUYỂN MÌNH LỊCH SỬ</div>
+              <h3>Bồi Lấp Cửa Biển &amp; Sự Bảo Toàn Nguyên Vẹn</h3>
+              <p>
+                Cuối thế kỷ XVIII, chiến tranh Trịnh – Nguyễn cùng việc cửa sông Thu Bồn dần bị bồi lấp khiến tàu thuyền lớn chuyển hướng sang cảng Đà Nẵng, làm vai trò ngoại thương của Hội An suy giảm.
+              </p>
+              <ul class="s03-highlights">
+                <li><strong>Ngủ yên trong thời gian:</strong> Chính vì không bị đô thị hóa ồ ạt, kiến trúc gỗ và nếp sống phố cổ được giữ lại gần như nguyên bản.</li>
+                <li><strong>Ký ức sống động:</strong> Từng mái ngói âm dương, hội quán và giếng cổ trở thành chứng nhân lịch sử.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CHAPTER 04 -->
+          <article class="s03-entry">
+            <div class="s03-entry-media">
+              <!-- EDIT IMAGE PATH WHEN READY -->
+              <img src="assets/images/HoiAnDem.jpg" alt="Hội An di sản văn hóa thế giới" />
+              <span class="s03-seal">CHƯƠNG IV</span>
+            </div>
+            <div class="s03-entry-body">
+              <div class="s03-meta">04/12/1999 – NAY &bull; DI SẢN NHÂN LOẠI</div>
+              <h3>Vinh Danh Di Sản Văn Hóa Thế Giới UNESCO</h3>
+              <p>
+                Ngày 04/12/1999, Đô thị cổ Hội An chính thức được UNESCO ghi danh là Di sản Văn hóa Thế giới, mở ra chương mới kết hợp hài hòa giữa bảo tồn di sản và du lịch văn hóa.
+              </p>
+              <ul class="s03-highlights">
+                <li><strong>Hơn 1.360 di tích:</strong> Quần thể nhà cổ, đình, chùa, miếu, hội quán và cầu cổ được gìn giữ bền vững.</li>
+                <li><strong>Biểu tượng Việt Nam:</strong> Điểm đến văn hóa đặc sắc thu hút du khách khắp năm châu.</li>
+              </ul>
+            </div>
+          </article>
+
+          <button type="button" class="s03-step-btn s03-next" aria-label="Giai đoạn tiếp theo">&#10095;</button>
+        </div>
       </div>
     </section>
     <!-- >>> [SLIDE 03 END] <<< -->

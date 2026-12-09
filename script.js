@@ -82,6 +82,40 @@ if (slide02El) {
 
 /* --- [SLIDE 03 SCRIPT HOOK] --- */
 const slide03El = document.getElementById('sec-03');
+if (slide03El) {
+  const s03Nodes = slide03El.querySelectorAll('.s03-node');
+  const s03Entries = slide03El.querySelectorAll('.s03-entry');
+  const s03Fill = slide03El.querySelector('.s03-track-fill');
+  const s03Prev = slide03El.querySelector('.s03-prev');
+  const s03Next = slide03El.querySelector('.s03-next');
+  let s03Current = 0;
+
+  const setS03Chapter = (index) => {
+    if (!s03Entries.length) return;
+    s03Current = (index + s03Entries.length) % s03Entries.length;
+
+    s03Nodes.forEach((node, i) => {
+      node.classList.toggle('is-current', i === s03Current);
+      node.classList.toggle('is-passed', i <= s03Current);
+      node.setAttribute('aria-selected', i === s03Current ? 'true' : 'false');
+    });
+
+    s03Entries.forEach((entry, i) => {
+      entry.classList.toggle('is-current', i === s03Current);
+    });
+
+    if (s03Fill && s03Nodes.length > 1) {
+      const pct = (s03Current / (s03Nodes.length - 1)) * 100;
+      s03Fill.style.width = `${pct}%`;
+    }
+  };
+
+  s03Nodes.forEach((node, i) => {
+    node.addEventListener('click', () => setS03Chapter(i));
+  });
+  if (s03Prev) s03Prev.addEventListener('click', () => setS03Chapter(s03Current - 1));
+  if (s03Next) s03Next.addEventListener('click', () => setS03Chapter(s03Current + 1));
+}
 /* --- [END SLIDE 03 SCRIPT HOOK] --- */
 
 /* --- [SLIDE 04 SCRIPT HOOK] --- */
