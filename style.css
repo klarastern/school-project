@@ -237,6 +237,15 @@ body {
 
 
 /* --- [SLIDE 01: MỞ ĐẦU] --- */
+.slide-01 .stage-bg {
+  background-image:
+    linear-gradient(rgba(11, 10, 9, 0.45), rgba(11, 10, 9, 0.72)),
+    url("assets/images/NO01BG.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .slide-01 .bg-hero {
   background: radial-gradient(circle at 50% 38%, rgba(227, 175, 84, 0.2), #0b0a09 65%);
 }
