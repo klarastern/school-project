@@ -1013,7 +1013,8 @@ body.is-ready .slide-01 .intro-item {
   z-index: 10;
   width: min(1100px, 94vw);
   max-height: 86vh;
-  margin-top: 2.5rem;
+  margin-top: 3.3rem;
+  padding-bottom: 0.35rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1163,6 +1164,8 @@ body.is-ready .slide-01 .intro-item {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 0.5rem;
+  margin-top: 0.7rem;
+  transform: translateY(14px);
 }
 
 .slide-04 .s04-tab {
