@@ -669,12 +669,11 @@ body.is-ready .slide-01 .intro-item {
 /* --- [SLIDE 03: LỊCH SỬ] --- */
 .slide-03 .stage-bg,
 .slide-03 .bg-base {
-  background-image:
-    linear-gradient(rgba(11, 10, 9, 0.25), rgba(11, 10, 9, 0.55)),
-    url("assets/images/NO03BG.jpg");
+  background-image: url("assets/images/NO03BG.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  filter: brightness(1.35) contrast(1.08);
 }
 
 .slide-03 .s03-wrapper {
