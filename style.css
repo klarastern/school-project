@@ -338,6 +338,15 @@ body.is-ready .slide-01 .intro-item {
 
 
 /* --- [SLIDE 02: GIỚI THIỆU CHUNG] --- */
+.slide-02 .stage-bg {
+  background-image:
+    linear-gradient(rgba(11, 10, 9, 0.45), rgba(11, 10, 9, 0.72)),
+    url("assets/images/NO02BG.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .slide-02 .s02-wrapper {
   position: relative;
   z-index: 10;
