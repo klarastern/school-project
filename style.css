@@ -989,18 +989,21 @@ body.is-ready .slide-01 .intro-item {
 /* --- [SLIDE 04: KIẾN TRÚC] --- */
 .slide-04 .stage-bg,
 .slide-04 .bg-base {
-  background-color: #161514;
+  background-color: #464749;
   background-image:
     url("assets/images/NO04BG1.png"),
     url("assets/images/NO04BG2.png"),
-    radial-gradient(circle at 68% 46%, rgba(255, 255, 255, 0.06), transparent 60%);
+    radial-gradient(ellipse at 65% 42%, rgba(168, 170, 174, 0.34), rgba(76, 77, 79, 0.78) 58%, rgba(28, 28, 30, 0.96) 100%),
+    linear-gradient(180deg, rgba(95, 96, 99, 0.55) 0%, rgba(56, 57, 59, 0.72) 55%, rgba(24, 24, 26, 0.94) 100%);
   background-position:
     top center,
     bottom center,
+    center,
     center;
   background-size:
     100% auto,
     100% auto,
+    cover,
     cover;
   background-repeat: no-repeat;
 }
