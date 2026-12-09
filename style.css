@@ -246,8 +246,15 @@ body {
   background-repeat: no-repeat;
 }
 
+.slide-01 .stage-bg,
 .slide-01 .bg-hero {
-  background: radial-gradient(circle at 50% 38%, rgba(227, 175, 84, 0.2), #0b0a09 65%);
+  background-image:
+    radial-gradient(circle at 50% 38%, rgba(227, 175, 84, 0.16), transparent 65%),
+    linear-gradient(rgba(11, 10, 9, 0.45), rgba(11, 10, 9, 0.72)),
+    url("assets/images/NO01BG.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .slide-01 .hero-title {
