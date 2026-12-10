@@ -1165,7 +1165,7 @@ body.is-ready .slide-01 .intro-item {
   grid-template-columns: repeat(6, 1fr);
   gap: 0.5rem;
   margin-top: 0.7rem;
-  transform: translateY(24px);
+  transform: translateY(30px);
 }
 
 .slide-04 .s04-tab {
