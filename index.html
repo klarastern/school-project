@@ -811,18 +811,120 @@
     </section>
     <!-- >>> [SLIDE 06 END] <<< -->
 
-    <!-- >>> [SLIDE 07 START — ẨM THỰC] <<< -->
+    <!-- >>> [SLIDE 07 START — ẨM THỰC HỘI AN] <<< -->
     <section class="stage-section slide-07" id="sec-07">
       <div class="stage-bg bg-base"></div>
-      <div class="paper-prop prop-left" aria-hidden="true"></div>
-      <div class="paper-prop prop-right" aria-hidden="true"></div>
 
-      <div class="stage-center content-panel">
-        <!-- EDIT SLIDE 07 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
-        <span class="chapter-tag">07 / ẨM THỰC</span>
-        <h2>Ẩm Thực Hội An</h2>
-        <p>Khung nội dung về các món đặc sản và nét đặc sắc ẩm thực phố cổ.</p>
-        <!-- <img src="assets/slide-07.jpg" alt="Ẩm thực Hội An" class="slide-media" /> -->
+      <!-- =====================================================
+           PART A: FULL-BLEED FEATHERED SPOTLIGHT SCENES
+           (Swap --img and --focus right here without touching CSS!)
+           ===================================================== -->
+      <div class="s07-visual-stage">
+        <!-- 01: Image bright on LEFT, text on RIGHT -->
+        <div
+          class="s07-visual is-left is-current"
+          style="--img: url('assets/images/HoiAn.jpg'); --focus: 45% 48%;"
+        ></div>
+
+        <!-- 02: Image bright on RIGHT, text on LEFT -->
+        <div
+          class="s07-visual is-right"
+          style="--img: url('assets/images/HoiAnDem.jpg'); --focus: 55% 50%;"
+        ></div>
+
+        <!-- 03: Image bright on LEFT, text on RIGHT -->
+        <div
+          class="s07-visual is-left"
+          style="--img: url('assets/images/HoiAnOverall.jpg'); --focus: 50% 45%;"
+        ></div>
+
+        <!-- 04: Image bright on RIGHT, text on LEFT -->
+        <div
+          class="s07-visual is-right"
+          style="--img: url('assets/images/NO01BG.jpg'); --focus: 50% 50%;"
+        ></div>
+      </div>
+
+      <!-- =====================================================
+           PART B: EDITORIAL DESCRIPTION PANELS (ALTERNATING SIDES)
+           ===================================================== -->
+      <div class="s07-content-wrap">
+        <!-- ITEM 01 (Text Right) -->
+        <article class="s07-article is-text-right is-current">
+          <span class="chapter-tag">07 / ẨM THỰC PHỐ CỔ</span>
+          <h2 class="s07-title">CAO LẦU<br />TINH HOA PHỐ HỘI</h2>
+          <p class="s07-p">
+            Món ăn biểu tượng gắn liền với thương cảng Hội An xưa, nổi bật với sợi mì vàng ươm dai giòn được chế biến từ gạo ngâm nước tro củi Cù Lao Chàm và nước giếng Bá Lễ cổ truyền.
+          </p>
+          <p class="s07-p">
+            Ăn kèm thịt xá xíu đậm đà, da heo chiên giòn rụm và rau sống Trà Quế tươi xanh, tạo nên hương vị giao thoa Việt – Hoa – Nhật không thể tìm thấy ở bất kỳ nơi nào khác.
+          </p>
+        </article>
+
+        <!-- ITEM 02 (Text Left) -->
+        <article class="s07-article is-text-left">
+          <span class="chapter-tag">07 / ẨM THỰC PHỐ CỔ</span>
+          <h2 class="s07-title">MÌ QUẢNG<br />HƯƠNG VỊ XỨ QUẢNG</h2>
+          <p class="s07-p">
+            Sợi mì mềm mịn tráng từ gạo xay mịn, chan cùng phần nước dùng đậm vị được ninh từ tôm, thịt ba chỉ, trứng cút hoặc gà ta thả vườn thay vì ngập nước như phở hay bún.
+          </p>
+          <p class="s07-p">
+            Điểm nhấn trọn vẹn nằm ở bánh tráng mè nướng giòn tan, đậu phộng rang bùi béo và chút ớt xanh cay nồng đặc trưng miền Trung.
+          </p>
+        </article>
+
+        <!-- ITEM 03 (Text Right) -->
+        <article class="s07-article is-text-right">
+          <span class="chapter-tag">07 / ẨM THỰC PHỐ CỔ</span>
+          <h2 class="s07-title">BÁNH MÌ &amp; CƠM GÀ<br />DI SẢN ĐƯỜNG PHỐ</h2>
+          <p class="s07-p">
+            Từ những ổ bánh mì vỏ giòn rụm nhân pa-tê, thịt nguội và nước sốt gia truyền từng được vinh danh quốc tế, đến đĩa cơm gà xé phay nấu cùng nước luộc gà vàng óng.
+          </p>
+          <p class="s07-p">
+            Mỗi gánh hàng rong hay góc phố nhỏ đều lưu giữ bí quyết gia truyền qua nhiều thế hệ, biến ẩm thực đường phố thành linh hồn sống động của Hội An.
+          </p>
+        </article>
+
+        <!-- ITEM 04 (Text Left) -->
+        <article class="s07-article is-text-left">
+          <span class="chapter-tag">07 / ẨM THỰC PHỐ CỔ</span>
+          <h2 class="s07-title">BÁNH BAO BÁNH VẠC &amp;<br />NƯỚC MÓT THẢO MỘC</h2>
+          <p class="s07-p">
+            Những chiếc bánh hoa hồng trắng (White Rose) có lớp vỏ bột gạo mỏng tang ôm trọn nhân tôm thịt, điểm xuyết hành phi thơm lừng bên trên.
+          </p>
+          <p class="s07-p">
+            Thưởng thức cùng ly nước Mót thanh mát pha từ sả, chanh, hoa cúc và lá sen giữa chiều phố cổ tạo nên trải nghiệm vị giác nhẹ nhàng khó quên.
+          </p>
+        </article>
+      </div>
+
+      <!-- =====================================================
+           PART C: BOTTOM 4-ITEM WWM CHAPTER BAR (01 — 04)
+           ===================================================== -->
+      <div class="s07-nav-bar" role="tablist" aria-label="Danh mục ẩm thực Hội An">
+        <button type="button" class="s07-nav-btn is-current" data-idx="0">
+          <span class="s07-num">01</span>
+          <span class="s07-label">CAO LẦU</span>
+          <span class="s07-node"></span>
+        </button>
+
+        <button type="button" class="s07-nav-btn" data-idx="1">
+          <span class="s07-num">02</span>
+          <span class="s07-label">MÌ QUẢNG</span>
+          <span class="s07-node"></span>
+        </button>
+
+        <button type="button" class="s07-nav-btn" data-idx="2">
+          <span class="s07-num">03</span>
+          <span class="s07-label">CƠM GÀ &amp; BÁNH MÌ</span>
+          <span class="s07-node"></span>
+        </button>
+
+        <button type="button" class="s07-nav-btn" data-idx="3">
+          <span class="s07-num">04</span>
+          <span class="s07-label">BÁNH VẠC &amp; NƯỚC MÓT</span>
+          <span class="s07-node"></span>
+        </button>
       </div>
     </section>
     <!-- >>> [SLIDE 07 END] <<< -->

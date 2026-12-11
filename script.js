@@ -235,6 +235,23 @@ const slide06El = document.getElementById('sec-06');
 
 /* --- [SLIDE 07 SCRIPT HOOK] --- */
 const slide07El = document.getElementById('sec-07');
+if (slide07El) {
+  const s07Visuals = slide07El.querySelectorAll('.s07-visual');
+  const s07Articles = slide07El.querySelectorAll('.s07-article');
+  const s07Btns = slide07El.querySelectorAll('.s07-nav-btn');
+
+  const setS07Tab = (index) => {
+    if (!s07Articles.length) return;
+    const target = (index + s07Articles.length) % s07Articles.length;
+    s07Visuals.forEach((v, i) => v.classList.toggle('is-current', i === target));
+    s07Articles.forEach((a, i) => a.classList.toggle('is-current', i === target));
+    s07Btns.forEach((b, i) => b.classList.toggle('is-current', i === target));
+  };
+
+  s07Btns.forEach((btn, i) => {
+    btn.addEventListener('click', () => setS07Tab(i));
+  });
+}
 /* --- [END SLIDE 07 SCRIPT HOOK] --- */
 
 /* --- [SLIDE 08 SCRIPT HOOK] --- */
