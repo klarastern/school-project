@@ -929,18 +929,164 @@
     </section>
     <!-- >>> [SLIDE 07 END] <<< -->
 
-    <!-- >>> [SLIDE 08 START — VĂN HÓA] <<< -->
+    <!-- >>> [SLIDE 08 START — VĂN HÓA & ĐỜI SỐNG] <<< -->
     <section class="stage-section slide-08" id="sec-08">
-      <div class="stage-bg bg-base"></div>
-      <div class="paper-prop prop-left" aria-hidden="true"></div>
-      <div class="paper-prop prop-right" aria-hidden="true"></div>
+      <!-- =====================================================
+           LAYER 1 (BACK RIGHT): VIDEO / SCENE STAGE
+           Swap <source src="..."> and fallback image per item
+           ===================================================== -->
+      <div class="s08-media-stage">
+        <div class="s08-media-item is-current" style="background-image: url('assets/images/HoiAnDem.jpg');">
+          <video class="s08-video" muted loop playsinline preload="metadata" poster="assets/images/HoiAnDem.jpg">
+            <source src="assets/videos/cul-1.mp4" type="video/mp4" />
+          </video>
+        </div>
 
-      <div class="stage-center content-panel">
-        <!-- EDIT SLIDE 08 TAG, TITLE, DESCRIPTION & OPTIONAL IMAGE/LINK HERE -->
-        <span class="chapter-tag">08 / VĂN HÓA</span>
-        <h2>Văn Hóa &amp; Đời Sống</h2>
-        <p>Khung nội dung về lễ hội, tín ngưỡng, đèn lồng và bản sắc văn hóa Hội An.</p>
-        <!-- <img src="assets/slide-08.jpg" alt="Văn hóa Hội An" class="slide-media" /> -->
+        <div class="s08-media-item" style="background-image: url('assets/images/HoiAn.jpg');">
+          <video class="s08-video" muted loop playsinline preload="metadata" poster="assets/images/HoiAn.jpg">
+            <source src="assets/videos/cul-2.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="s08-media-item" style="background-image: url('assets/images/HoiAnOverall.jpg');">
+          <video class="s08-video" muted loop playsinline preload="metadata" poster="assets/images/HoiAnOverall.jpg">
+            <source src="assets/videos/cul-3.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="s08-media-item" style="background-image: url('assets/images/NO01BG.jpg');">
+          <video class="s08-video" muted loop playsinline preload="metadata" poster="assets/images/NO01BG.jpg">
+            <source src="assets/videos/cul-4.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="s08-media-item" style="background-image: url('assets/images/NO02BG.jpg');">
+          <video class="s08-video" muted loop playsinline preload="metadata" poster="assets/images/NO02BG.jpg">
+            <source src="assets/videos/cul-5.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="s08-media-item" style="background-image: url('assets/images/HoiAnDem.jpg');">
+          <video class="s08-video" muted loop playsinline preload="metadata" poster="assets/images/HoiAnDem.jpg">
+            <source src="assets/videos/cul-6.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           LAYER 2 (LEFT SOLID BACKDROP + FOREGROUND PNG CUTOUT SLOT)
+           Edit --left-bg (solid color/image) & <img src="...png"> here
+           ===================================================== -->
+      <div class="s08-left-solid" style="--left-bg: #141210;"></div>
+
+      <div class="s08-char-stage">
+        <!-- ITEM 1 PNG SLOT (Adjust --char-x and --char-scale if needed) -->
+        <div class="s08-char-item is-current" style="--char-x: -4%; --char-scale: 1;">
+          <img src="assets/images/cul-char-1.png" alt="" class="s08-char-png" onerror="this.style.opacity='0'" />
+        </div>
+
+        <div class="s08-char-item" style="--char-x: -4%; --char-scale: 1;">
+          <img src="assets/images/cul-char-2.png" alt="" class="s08-char-png" onerror="this.style.opacity='0'" />
+        </div>
+
+        <div class="s08-char-item" style="--char-x: -4%; --char-scale: 1;">
+          <img src="assets/images/cul-char-3.png" alt="" class="s08-char-png" onerror="this.style.opacity='0'" />
+        </div>
+
+        <div class="s08-char-item" style="--char-x: -4%; --char-scale: 1;">
+          <img src="assets/images/cul-char-4.png" alt="" class="s08-char-png" onerror="this.style.opacity='0'" />
+        </div>
+
+        <div class="s08-char-item" style="--char-x: -4%; --char-scale: 1;">
+          <img src="assets/images/cul-char-5.png" alt="" class="s08-char-png" onerror="this.style.opacity='0'" />
+        </div>
+
+        <div class="s08-char-item" style="--char-x: -4%; --char-scale: 1;">
+          <img src="assets/images/cul-char-6.png" alt="" class="s08-char-png" onerror="this.style.opacity='0'" />
+        </div>
+      </div>
+
+      <!-- =====================================================
+           LAYER 3A (FAR-LEFT VERTICAL SELECTOR LIST — WWM BOSS LIST)
+           ===================================================== -->
+      <nav class="s08-menu" role="tablist" aria-label="Danh mục văn hóa Hội An">
+        <button type="button" class="s08-menu-btn is-current" data-idx="0">
+          <span class="s08-diamond" aria-hidden="true"></span>
+          <span>ĐÊM RẰM PHỐ CỔ</span>
+        </button>
+        <button type="button" class="s08-menu-btn" data-idx="1">
+          <span class="s08-diamond" aria-hidden="true"></span>
+          <span>NGHỆ THUẬT BÀI CHÒI</span>
+        </button>
+        <button type="button" class="s08-menu-btn" data-idx="2">
+          <span class="s08-diamond" aria-hidden="true"></span>
+          <span>THẢ HOA ĐĂNG SÔNG HOÀI</span>
+        </button>
+        <button type="button" class="s08-menu-btn" data-idx="3">
+          <span class="s08-diamond" aria-hidden="true"></span>
+          <span>LỄ HỘI CẦU NGƯ</span>
+        </button>
+        <button type="button" class="s08-menu-btn" data-idx="4">
+          <span class="s08-diamond" aria-hidden="true"></span>
+          <span>TÍN NGƯỠNG THỜ CÚNG</span>
+        </button>
+        <button type="button" class="s08-menu-btn" data-idx="5">
+          <span class="s08-diamond" aria-hidden="true"></span>
+          <span>LỒNG ĐÈN TRUYỀN THỐNG</span>
+        </button>
+      </nav>
+
+      <!-- =====================================================
+           LAYER 3B (BOTTOM-RIGHT TITLE & DESCRIPTION)
+           ===================================================== -->
+      <div class="s08-info-stage">
+        <div class="s08-info-item is-current">
+          <span class="chapter-tag">08 / VĂN HÓA &amp; ĐỜI SỐNG</span>
+          <h2 class="s08-title">ĐÊM RẰM PHỐ CỔ</h2>
+          <p class="s08-desc">
+            VÀO NGÀY 14 ÂM LỊCH HẰNG THÁNG, TOÀN BỘ PHỐ CỔ TẮT ĐÈN ĐIỆN, NHƯỜNG CHỖ CHO ÁNH LỒNG ĐÈN LỤA HUYỀN ẢO CÙNG CÁC TRÒ CHƠI DÂN GIAN VÀ TIẾNG ĐÀN HÁT CỔ TRUYỀN.
+          </p>
+        </div>
+
+        <div class="s08-info-item">
+          <span class="chapter-tag">08 / VĂN HÓA &amp; ĐỜI SỐNG</span>
+          <h2 class="s08-title">NGHỆ THUẬT BÀI CHÒI</h2>
+          <p class="s08-desc">
+            DI SẢN VĂN HÓA PHI VẬT THỂ ĐẠI DIỆN CỦA NHÂN LOẠI, KẾT HỢP ÂM NHẠC, THƠ CA DÂN GIAN VÀ TRÒ CHƠI TƯƠNG TÁC ĐẦY NGẪU HỨNG NƠI BỜ SÔNG HOÀI.
+          </p>
+        </div>
+
+        <div class="s08-info-item">
+          <span class="chapter-tag">08 / VĂN HÓA &amp; ĐỜI SỐNG</span>
+          <h2 class="s08-title">THẢ HOA ĐĂNG</h2>
+          <p class="s08-desc">
+            NGHI THỨC GỬI GẮM ƯỚC NGUYỆN BÌNH AN TRÊN DÒNG SÔNG HOÀI LẶNG LẼ, TẠO NÊN DẢI ÁNH SÁNG LUNG LINH ĐẶC TRƯNG CỦA ĐÊM HỘI AN.
+          </p>
+        </div>
+
+        <div class="s08-info-item">
+          <span class="chapter-tag">08 / VĂN HÓA &amp; ĐỜI SỐNG</span>
+          <h2 class="s08-title">LỄ HỘI CẦU NGƯ</h2>
+          <p class="s08-desc">
+            SINH HOẠT TÍN NGƯỠNG LÂU ĐỜI CỦA CƯ DÂN VÙNG BIỂN CỬA ĐẠI – CẨM AN NHẰM TÔN VINH CÁ ÔNG VÀ CẦU CHO MƯA THUẬN GIÓ HÒA, TÔM CÁ ĐẦY KHOANG.
+          </p>
+        </div>
+
+        <div class="s08-info-item">
+          <span class="chapter-tag">08 / VĂN HÓA &amp; ĐỜI SỐNG</span>
+          <h2 class="s08-title">TÍN NGƯỠNG THỜ CÚNG</h2>
+          <p class="s08-desc">
+            GIAO THOA HÀI HÒA GIỮA THỜ TỔ TIÊN, THÀNH HOÀNG LÀNG CỦA NGƯỜI VIỆT VỚI TÍN NGƯỠNG THIÊN HẬU, QUAN CÔNG TẠI CÁC HỘI QUÁN NGƯỜI HOA.
+          </p>
+        </div>
+
+        <div class="s08-info-item">
+          <span class="chapter-tag">08 / VĂN HÓA &amp; ĐỜI SỐNG</span>
+          <h2 class="s08-title">LỒNG ĐÈN HỘI AN</h2>
+          <p class="s08-desc">
+            BIỂU TƯỢNG THỦ CÔNG HƠN 400 NĂM TUỔI ĐƯỢC CHẾ TÁC TỪ TRE GIÀ VÀ LỤA TƠ TẰM, THẮP SÁNG TỪNG HIÊN NHÀ CỔ VÀ CON HẺM NHỎ.
+          </p>
+        </div>
       </div>
     </section>
     <!-- >>> [SLIDE 08 END] <<< -->

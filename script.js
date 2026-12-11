@@ -256,6 +256,40 @@ if (slide07El) {
 
 /* --- [SLIDE 08 SCRIPT HOOK] --- */
 const slide08El = document.getElementById('sec-08');
+if (slide08El) {
+  const s08Media = slide08El.querySelectorAll('.s08-media-item');
+  const s08Chars = slide08El.querySelectorAll('.s08-char-item');
+  const s08Infos = slide08El.querySelectorAll('.s08-info-item');
+  const s08Btns = slide08El.querySelectorAll('.s08-menu-btn');
+
+  const setS08Item = (index) => {
+    if (!s08Btns.length) return;
+    const target = (index + s08Btns.length) % s08Btns.length;
+
+    s08Media.forEach((m, i) => {
+      const active = i === target;
+      m.classList.toggle('is-current', active);
+      const vid = m.querySelector('video');
+      if (vid) {
+        if (active) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      }
+    });
+
+    s08Chars.forEach((c, i) => c.classList.toggle('is-current', i === target));
+    s08Infos.forEach((info, i) => info.classList.toggle('is-current', i === target));
+    s08Btns.forEach((btn, i) => btn.classList.toggle('is-current', i === target));
+  };
+
+  s08Btns.forEach((btn, i) => {
+    btn.addEventListener('click', () => setS08Item(i));
+  });
+
+  setS08Item(0);
+}
 /* --- [END SLIDE 08 SCRIPT HOOK] --- */
 
 /* --- [SLIDE 09 SCRIPT HOOK] --- */

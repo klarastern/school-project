@@ -2150,7 +2150,281 @@ body.is-ready .slide-01 .intro-item {
 
 
 /* --- [SLIDE 08: VĂN HÓA] --- */
-.slide-08 {}
+.slide-08 {
+  background-color: #11100e;
+}
+
+/* LAYER 1 (BACK RIGHT): VIDEO / CUTSCENE STAGE */
+.slide-08 .s08-media-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68vw;
+  z-index: 1;
+  overflow: hidden;
+  background: #0b0a09;
+  /* Feather the left edge of the right-side video into the dark left solid backdrop */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 22%, #000 44%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 22%, #000 44%);
+}
+
+.slide-08 .s08-media-item {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 5.5s ease-out;
+}
+
+.slide-08 .s08-media-item.is-current {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide-08 .s08-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Subtle bottom-right & top vignette for text/header readability */
+.slide-08 .s08-media-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 9, 8, 0.55) 0%, transparent 25%, transparent 55%, rgba(10, 9, 8, 0.88) 100%),
+    radial-gradient(circle at 82% 84%, rgba(10, 9, 8, 0.78), transparent 52%);
+  pointer-events: none;
+}
+
+/* LAYER 2A: LEFT SOLID / TEXTURED BACKDROP BEHIND CHARACTER PNG */
+.slide-08 .s08-left-solid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 48vw;
+  z-index: 2;
+  background: var(--left-bg, #141210);
+  /* Diagonal/organic dissolve into the right video stage */
+  -webkit-mask-image: linear-gradient(102deg, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 100%);
+  mask-image: linear-gradient(102deg, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 100%);
+  pointer-events: none;
+}
+
+/* LAYER 2B: FOREGROUND TRANSPARENT PNG CHARACTER / SUBJECT LEANING LEFT */
+.slide-08 .s08-char-stage {
+  position: absolute;
+  top: 0;
+  left: 8vw;
+  bottom: 0;
+  width: 52vw;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.slide-08 .s08-char-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  opacity: 0;
+  transform: translateX(calc(var(--char-x, -4%) - 24px)) scale(var(--char-scale, 1));
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-08 .s08-char-item.is-current {
+  opacity: 1;
+  transform: translateX(var(--char-x, -4%)) scale(var(--char-scale, 1));
+}
+
+.slide-08 .s08-char-png {
+  max-height: 92vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom left;
+  filter: drop-shadow(12px 18px 34px rgba(0, 0, 0, 0.85));
+}
+
+/* LAYER 3A: FAR-LEFT VERTICAL BOSS/CULTURE MENU */
+.slide-08 .s08-menu {
+  position: absolute;
+  left: 3.4%;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.slide-08.is-active .s08-menu {
+  opacity: 1;
+}
+
+.slide-08 .s08-menu-btn {
+  background: none;
+  border: none;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(244, 239, 230, 0.48);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  transition: color 0.28s ease, transform 0.28s ease;
+}
+
+.slide-08 .s08-diamond {
+  width: 5px;
+  height: 5px;
+  background: rgba(244, 239, 230, 0.45);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.slide-08 .s08-menu-btn:hover {
+  color: rgba(244, 239, 230, 0.9);
+  transform: translateX(4px);
+}
+
+.slide-08 .s08-menu-btn.is-current {
+  color: var(--gold-light);
+  font-size: 0.96rem;
+  font-weight: 700;
+  transform: translateX(6px);
+}
+
+.slide-08 .s08-menu-btn.is-current .s08-diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--gold-light);
+  box-shadow: 0 0 10px rgba(227, 175, 84, 0.95);
+}
+
+/* LAYER 3B: BOTTOM-RIGHT TITLE & DESCRIPTION (WWM BOSS NAME STYLE) */
+.slide-08 .s08-info-stage {
+  position: absolute;
+  right: 4.5%;
+  bottom: 7.5%;
+  z-index: 12;
+  max-width: 470px;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.slide-08.is-active .s08-info-stage {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-08 .s08-info-item {
+  display: none;
+  animation: s08InfoIn 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-08 .s08-info-item.is-current {
+  display: block;
+}
+
+@keyframes s08InfoIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-08 .s08-info-item .chapter-tag {
+  margin-bottom: 0.35rem;
+}
+
+.slide-08 .s08-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.92);
+  margin-bottom: 0.65rem;
+}
+
+.slide-08 .s08-desc {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.62;
+  letter-spacing: 0.05em;
+  color: rgba(244, 239, 230, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+
+@media (max-width: 820px) {
+  .slide-08 .s08-media-stage {
+    width: 100vw;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .slide-08 .s08-left-solid {
+    width: 100vw;
+    opacity: 0.72;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .slide-08 .s08-char-stage {
+    left: 0;
+    width: 85vw;
+    opacity: 0.55;
+  }
+
+  .slide-08 .s08-menu {
+    top: 15%;
+    transform: none;
+    gap: 0.55rem;
+  }
+
+  .slide-08 .s08-info-stage {
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    max-width: none;
+    text-align: left;
+  }
+}
 /* --- [END SLIDE 08] --- */
 
 
