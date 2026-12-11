@@ -178,6 +178,55 @@ if (slide04El) {
 
 /* --- [SLIDE 05 SCRIPT HOOK] --- */
 const slide05El = document.getElementById('sec-05');
+if (slide05El) {
+  const s05Scenes = slide05El.querySelectorAll('.s05-scene');
+  const s05Captions = slide05El.querySelectorAll('.s05-caption-item');
+  const s05Nodes = slide05El.querySelectorAll('.s05-node');
+  const s05RoadActive = slide05El.querySelector('#s05RoadActive');
+
+  // Approximate path progress fractions matching each node's X position along the curve
+  const s05StopRatios = [0.2, 0.36, 0.53, 0.7, 0.84, 0.94];
+  let s05RoadLen = 0;
+
+  if (s05RoadActive && typeof s05RoadActive.getTotalLength === 'function') {
+    s05RoadLen = s05RoadActive.getTotalLength();
+    s05RoadActive.style.strokeDasharray = `${s05RoadLen}`;
+    s05RoadActive.style.strokeDashoffset = `${s05RoadLen * (1 - s05StopRatios[0])}`;
+  }
+
+  const setS05Location = (index) => {
+    if (!s05Scenes.length) return;
+    const target = (index + s05Scenes.length) % s05Scenes.length;
+
+    s05Scenes.forEach((scene, i) => {
+      const active = i === target;
+      scene.classList.toggle('is-current', active);
+      const vid = scene.querySelector('video');
+      if (vid) {
+        if (active) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      }
+    });
+
+    s05Captions.forEach((cap, i) => cap.classList.toggle('is-current', i === target));
+    s05Nodes.forEach((node, i) => node.classList.toggle('is-current', i === target));
+
+    if (s05RoadActive && s05RoadLen > 0) {
+      const ratio = s05StopRatios[target] ?? 1;
+      s05RoadActive.style.strokeDashoffset = `${s05RoadLen * (1 - ratio)}`;
+    }
+  };
+
+  s05Nodes.forEach((node, i) => {
+    node.addEventListener('click', () => setS05Location(i));
+  });
+
+  // Start first scene's ambient video when available
+  setS05Location(0);
+}
 /* --- [END SLIDE 05 SCRIPT HOOK] --- */
 
 /* --- [SLIDE 06 SCRIPT HOOK] --- */
