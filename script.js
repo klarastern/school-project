@@ -299,3 +299,125 @@ const slide09El = document.getElementById('sec-09');
 /* --- [SLIDE 10 SCRIPT HOOK] --- */
 const slide10El = document.getElementById('sec-10');
 /* --- [END SLIDE 10 SCRIPT HOOK] --- */
+
+/* =========================================================
+   NON-DESTRUCTIVE OVERLAY: 1-SLIDE SCROLL LOCK + ANIM REPLAY
+   ========================================================= */
+(() => {
+  const LOCK_MS = 750;
+  let locked = false;
+  let touchY = 0;
+
+  const getSlides = () => {
+    const els = Array.from(document.querySelectorAll('.stage-section, section[id^="sec"]'));
+    // Deduplicate if both classes/selectors match the same element
+    return Array.from(new Set(els));
+  };
+
+  const getActiveIndex = (slides) => {
+    const activeIdx = slides.findIndex(
+      (s) => s.classList.contains('is-active') || s.classList.contains('active')
+    );
+    if (activeIdx !== -1) return activeIdx;
+
+    // Fallback: closest slide to top of viewport / container
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    slides.forEach((s, i) => {
+      const dist = Math.abs(s.getBoundingClientRect().top);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+    return bestIdx;
+  };
+
+  const replaySlideAnimations = (slide) => {
+    if (!slide) return;
+    const targets = slide.querySelectorAll(
+      '[style*="animation"], .content-panel, .prop-left, .prop-right, [class*="fade"], [class*="reveal"], [class*="slide-in"]'
+    );
+    targets.forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+  };
+
+  const stepSlide = (dir) => {
+    if (locked) return;
+    const slides = getSlides();
+    if (!slides.length) return;
+
+    const current = getActiveIndex(slides);
+    const next = Math.max(0, Math.min(slides.length - 1, current + dir));
+    if (next === current) return;
+
+    locked = true;
+    const targetSlide = slides[next];
+
+    // Trigger scroll / click into target slide using existing mechanisms
+    const matchingDot =
+      document.querySelector(`[data-slide="${next}"], [data-index="${next}"], .dot-nav button:nth-child(${next + 1}), .side-dots button:nth-child(${next + 1})`) ||
+      document.querySelector(`a[href="#${targetSlide.id}"]`);
+
+    if (matchingDot) {
+      matchingDot.click();
+    } else {
+      targetSlide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.setTimeout(() => {
+      replaySlideAnimations(targetSlide);
+    }, 180);
+
+    window.setTimeout(() => {
+      locked = false;
+    }, LOCK_MS);
+  };
+
+  // Block multi-slide wheel bursts while locked or mid-step
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaY) < 15) return;
+      e.preventDefault();
+      if (locked) return;
+      stepSlide(e.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false, capture: true }
+  );
+
+  // Single-slide touch swipe on mobile
+  window.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 1) touchY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'touchend',
+    (e) => {
+      if (locked || !e.changedTouches.length) return;
+      const diff = touchY - e.changedTouches[0].clientY;
+      if (Math.abs(diff) > 45) {
+        stepSlide(diff > 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  // Keyboard Up/Down one slide at a time
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault();
+      stepSlide(1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      stepSlide(-1);
+    }
+  });
+})();
