@@ -21,12 +21,15 @@
 
 html,
 body {
-  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
   overflow: hidden;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  line-height: 1.65;
+  background-color: #0b0a09;
+  color: var(--text, #f4efe6);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 .site-header {
@@ -112,17 +115,46 @@ body {
   scroll-behavior: smooth;
 }
 
-.stage-section {
+.stage-container {
   position: relative;
-  height: 100vh;
   width: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  height: 100dvh;
+  overflow: hidden; /* Controlled strictly by JS 1-step state machine */
+}
+
+.stage-section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  padding: 0 1.5rem;
+  /* GPU-composited slide stack: only active/adjacent slides render */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 100%, 0);
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    visibility 0s linear 0.78s;
+  will-change: transform, opacity;
+  contain: layout style paint;
+}
+
+/* Slides above current sit at -100% Y; slides below sit at +100% Y */
+.stage-section.is-above {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -100%, 0);
+}
+
+.stage-section.is-below {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 100%, 0);
 }
 
 .stage-bg {
@@ -182,6 +214,35 @@ body {
   font-size: 1.02rem;
 }
 
+/* Current active slide */
+.stage-section.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  z-index: 5;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    visibility 0s linear 0s;
+}
+
+.stage-section.is-leaving {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease 0.12s,
+    visibility 0s linear 0.78s;
+}
+
+/* Pause heavy CSS transitions inside non-active slides so animations replay cleanly on re-entry */
+.stage-section:not(.is-active):not(.is-leaving) * {
+  animation-play-state: paused !important;
+}
+
 .slide-media {
   display: block;
   max-width: 100%;
@@ -232,6 +293,29 @@ body {
   transform: translateX(0) rotate(0deg);
   opacity: 1;
   transition-delay: 0.08s;
+}
+
+/* Large Monitor & Ultra-Wide Scaling Guard */
+@media (min-width: 1700px) {
+  .stage-section > div[class*="-frame"],
+  .stage-section > div[class*="-wrap"],
+  .stage-section > div[class*="-layout"] {
+    max-width: 1380px;
+  }
+}
+
+/* Mobile & Small Screen Touch/Viewport Optimization */
+@media (max-width: 820px) {
+  .stage-section {
+    padding-top: 3.4rem;
+    padding-bottom: 1.2rem;
+  }
+
+/* Disable expensive blur filters on mobile GPUs for locked 60fps */
+  .stage-section * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
 /* --- [END SECTOR 00] --- */
 
