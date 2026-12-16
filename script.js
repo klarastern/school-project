@@ -1,203 +1,53 @@
 /* =========================================================
    [SECTOR 00: GLOBAL SNAP & SECTION ENGINE]
    ========================================================= */
-/* =========================================================
-   WWM-STYLE 1-SLIDE-PER-SCROLL LOCKED ENGINE
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  const sections = Array.from(document.querySelectorAll('.stage-section'));
-  const navLinks = Array.from(document.querySelectorAll('.top-nav a[href^="#sec-"], nav a[href^="#sec-"]'));
-  const dotButtons = Array.from(document.querySelectorAll('.side-dots button, .dot-nav button, [data-slide-target]'));
+const snapContainer = document.getElementById('snap-container');
+const sections = document.querySelectorAll('.stage-section');
+const dots = document.querySelectorAll('.dot');
+const navLinks = document.querySelectorAll('.site-nav a');
 
-  if (!sections.length) return;
-
-  let currentIndex = 0;
-  let isTransitioning = false;
-  const LOCK_DURATION_MS = 820; // Locks scroll until slide fully arrives
-
-  // Pause all videos inside non-active slides to save CPU/GPU & battery
-  const syncSlideMedia = (activeIdx) => {
-    sections.forEach((sec, idx) => {
-      const videos = sec.querySelectorAll('video');
-      videos.forEach((vid) => {
-        if (idx === activeIdx) {
-          // Only play video if it belongs to the currently selected sub-tab (or has no sub-tab class)
-          const parentSlide = vid.closest('[class*="-scene"], [class*="-media-item"]');
-          if (!parentSlide || parentSlide.classList.contains('is-current')) {
-            vid.play().catch(() => {});
-          }
-        } else {
-          vid.pause();
-        }
-      });
-    });
-  };
-
-  // Update header links, side dots, and URL hash cleanly
-  const updateChrome = (index) => {
-    const activeId = sections[index].id;
-
-    navLinks.forEach((link) => {
-      const href = link.getAttribute('href');
-      link.classList.toggle('active', href === `#${activeId}`);
-    });
-
-    dotButtons.forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
-    });
-
-    if (activeId && window.location.hash !== `#${activeId}`) {
-      history.replaceState(null, '', `#${activeId}`);
-    }
-  };
-
-  // Core slide transition: strictly moves to targetIndex and locks until settled
-  const goToSlide = (targetIndex, instant = false) => {
-    const clamped = Math.max(0, Math.min(sections.length - 1, targetIndex));
-    if (!instant && (isTransitioning || clamped === currentIndex)) return;
-
-    const prevIndex = currentIndex;
-    currentIndex = clamped;
-
-    if (!instant) {
-      isTransitioning = true;
-    }
-
-    sections.forEach((sec, idx) => {
-      sec.classList.remove('is-active', 'is-leaving', 'is-above', 'is-below');
-
-      if (idx === currentIndex) {
-        // Force a 1-frame reflow so CSS entrance animations replay cleanly every time
-        void sec.offsetWidth;
-        sec.classList.add('is-active');
-      } else if (!instant && idx === prevIndex) {
-        sec.classList.add('is-leaving');
-        sec.classList.add(idx < currentIndex ? 'is-above' : 'is-below');
-      } else {
-        sec.classList.add(idx < currentIndex ? 'is-above' : 'is-below');
-      }
-    });
-
-    updateChrome(currentIndex);
-    syncSlideMedia(currentIndex);
-
-    if (!instant) {
-      window.setTimeout(() => {
-        sections[prevIndex]?.classList.remove('is-leaving');
-        isTransitioning = false;
-      }, LOCK_DURATION_MS);
-    }
-  };
-
-  // 1. MOUSE WHEEL / TRACKPAD: Strictly ±1 slide per gesture, locked during transition
-  let wheelCooldown = false;
-  window.addEventListener(
-    'wheel',
-    (e) => {
-      // Allow scrolling inside genuinely overflowing inner boxes on mobile if needed
-      const scrollableInner = e.target.closest('.s06-frame');
-      if (scrollableInner && scrollableInner.scrollHeight > scrollableInner.clientHeight) {
-        const atTop = scrollableInner.scrollTop <= 0 && e.deltaY < 0;
-        const atBottom =
-          scrollableInner.scrollTop + scrollableInner.clientHeight >= scrollableInner.scrollHeight - 2 &&
-          e.deltaY > 0;
-        if (!atTop && !atBottom) return;
-      }
-
-      e.preventDefault();
-      if (isTransitioning || wheelCooldown) return;
-      if (Math.abs(e.deltaY) < 18) return; // Ignore tiny accidental trackpad jitter
-
-      wheelCooldown = true;
-      window.setTimeout(() => {
-        wheelCooldown = false;
-      }, LOCK_DURATION_MS);
-
-      if (e.deltaY > 0) {
-        goToSlide(currentIndex + 1);
-      } else {
-        goToSlide(currentIndex - 1);
-      }
-    },
-    { passive: false }
-  );
-
-  // 2. TOUCH SWIPE (MOBILE & TABLET): Strictly ±1 slide per swipe, locked during transition
-  let touchStartY = 0;
-  let touchStartX = 0;
-
-  window.addEventListener(
-    'touchstart',
-    (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartY = e.touches[0].clientY;
-      touchStartX = e.touches[0].clientX;
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    'touchend',
-    (e) => {
-      if (isTransitioning || !e.changedTouches.length) return;
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
-      const deltaX = touchStartX - e.changedTouches[0].clientX;
-
-      // Ignore horizontal swipes (e.g., carousels) or tiny taps
-      if (Math.abs(deltaY) < 42 || Math.abs(deltaY) < Math.abs(deltaX)) return;
-
-      if (deltaY > 0) {
-        goToSlide(currentIndex + 1);
-      } else {
-        goToSlide(currentIndex - 1);
-      }
-    },
-    { passive: true }
-  );
-
-  // 3. KEYBOARD ARROWS / PAGE UP / PAGE DOWN
-  window.addEventListener('keydown', (e) => {
-    if (isTransitioning) return;
-    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
-      e.preventDefault();
-      goToSlide(currentIndex + 1);
-    } else if (['ArrowUp', 'PageUp'].includes(e.key)) {
-      e.preventDefault();
-      goToSlide(currentIndex - 1);
+window.addEventListener('DOMContentLoaded', () => {
+  requestAnimationFrame(() => {
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('is-ready');
+    if (sections[0]) {
+      sections[0].classList.add('is-active');
     }
   });
+});
 
-  // 4. TOP NAVBAR & SIDE DOTS CLICK HANDLERS
-  navLinks.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href')?.replace('#', '');
-      const idx = sections.findIndex((s) => s.id === targetId);
-      if (idx !== -1) {
-        e.preventDefault();
-        goToSlide(idx);
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        sections.forEach((sec) => sec.classList.remove('is-active'));
+        entry.target.classList.add('is-active');
+
+        const activeId = entry.target.id;
+        dots.forEach((dot) => {
+          dot.classList.toggle('is-active', dot.dataset.target === activeId);
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+        });
       }
     });
-  });
+  },
+  {
+    root: snapContainer,
+    threshold: 0.55
+  }
+);
 
-  dotButtons.forEach((dot, idx) => {
-    dot.addEventListener('click', (e) => {
-      e.preventDefault();
-      const explicitTarget = dot.getAttribute('data-slide-target');
-      if (explicitTarget) {
-        const foundIdx = sections.findIndex((s) => s.id === explicitTarget.replace('#', ''));
-        if (foundIdx !== -1) return goToSlide(foundIdx);
-      }
-      goToSlide(idx);
-    });
-  });
+sections.forEach((sec) => sectionObserver.observe(sec));
 
-  // Initialize from URL hash if present, else Slide 01
-  const initialHash = window.location.hash.replace('#', '');
-  const initialIdx = Math.max(
-    0,
-    sections.findIndex((s) => s.id === initialHash)
-  );
-  goToSlide(initialIdx, true);
+dots.forEach((dot) => {
+  dot.addEventListener('click', () => {
+    const targetSection = document.getElementById(dot.dataset.target);
+    if (targetSection) {
+      targetSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
 });
 /* --- [END SECTOR 00] --- */
 
