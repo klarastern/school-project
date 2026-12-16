@@ -2555,6 +2555,5 @@ body.is-ready .slide-01 .intro-item {
 
   .stage-section {
     max-width: 100vw;
-    overflow-x: clip;
   }
-}
+} 
