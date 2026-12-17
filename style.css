@@ -2429,12 +2429,21 @@ body.is-ready .slide-01 .intro-item {
 
 
 /* =========================================================
-   [SLIDE 09: 5-COLUMN VERTICAL HOVER SHOWCASE] — ISOLATED
+   [SLIDE 09: 5-STRIP SHOWCASE] — COMPLETE ISOLATED CSS
    ========================================================= */
+.slide-09 {
+  --s09-rest-filter: brightness(0.62) contrast(0.96) saturate(0.28);
+  --s09-hover-filter: brightness(1.04) contrast(1.04) saturate(1.15);
+  --s09-rest-tint: rgba(18, 20, 24, 0.36);
+  --s09-hover-fade: rgba(14, 12, 10, 0.78);
+  --s09-fade-stop: 52%;
+}
+
 .slide-09 .s09-stage {
   width: 100%;
   height: 100%;
   padding: 0;
+  margin: 0;
   box-sizing: border-box;
   background: #0c0d0f;
 }
@@ -2481,11 +2490,12 @@ body.is-ready .slide-01 .intro-item {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.42) contrast(1.06) saturate(0.52);
+  opacity: 1;
+  filter: var(--s09-rest-filter);
   transform: scale(1);
   transition:
-    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slide-09 .s09-col-video {
@@ -2500,55 +2510,33 @@ body.is-ready .slide-01 .intro-item {
   display: none;
 }
 
-/* Fade over the column from top/bottom/sides toward the middle on hover */
 .slide-09 .s09-col-fade {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.72;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(10, 11, 13, 0.88) 0%,
-      rgba(10, 11, 13, 0.18) 36%,
-      rgba(10, 11, 13, 0.12) 50%,
-      rgba(10, 11, 13, 0.22) 66%,
-      rgba(10, 11, 13, 0.92) 100%
-    ),
-    radial-gradient(
-      ellipse at 50% 50%,
-      rgba(227, 175, 84, 0) 25%,
-      rgba(10, 11, 13, 0.65) 100%
-    );
-  transition: opacity 0.5s ease, background 0.5s ease;
+  background: var(--s09-rest-tint);
+  transition: background 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slide-09 .s09-col:hover .s09-col-img,
 .slide-09 .s09-col:focus-visible .s09-col-img,
 .slide-09 .s09-col:hover .s09-col-video,
 .slide-09 .s09-col:focus-visible .s09-col-video {
-  filter: brightness(0.92) contrast(1.05) saturate(1.12);
+  filter: var(--s09-hover-filter);
   transform: scale(1.045);
 }
 
 .slide-09 .s09-col:hover .s09-col-fade,
 .slide-09 .s09-col:focus-visible .s09-col-fade {
-  opacity: 1;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(14, 12, 10, 0.82) 0%,
-      rgba(227, 175, 84, 0.10) 35%,
-      rgba(14, 12, 10, 0.06) 50%,
-      rgba(227, 175, 84, 0.14) 68%,
-      rgba(12, 10, 8, 0.92) 100%
-    ),
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(244, 210, 150, 0.14) 0%,
-      rgba(10, 10, 12, 0.55) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    var(--s09-hover-fade) 0%,
+    rgba(14, 12, 10, 0.45) calc(var(--s09-fade-stop) * 0.55),
+    rgba(14, 12, 10, 0.05) var(--s09-fade-stop),
+    rgba(14, 12, 10, 0.45) calc(100% - (var(--s09-fade-stop) * 0.55)),
+    var(--s09-hover-fade) 100%
+  );
 }
 
 .slide-09 .s09-col-content {
@@ -2609,7 +2597,11 @@ body.is-ready .slide-01 .intro-item {
   background: rgba(12, 11, 10, 0.55);
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
 }
 
 .slide-09 .s09-col:hover .s09-col-more,

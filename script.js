@@ -49,6 +49,55 @@ dots.forEach((dot) => {
     }
   });
 });
+
+/* =========================================================
+   TOP NAV SMOOTH GLIDE BRIDGE (PREVENTS INSTANT TELEPORT)
+   ========================================================= */
+(() => {
+  const topLinks = document.querySelectorAll(
+    'header a[href^="#"], .top-nav a[href^="#"], [class*="nav"] a[href^="#"], [class*="header"] a[href^="#"]'
+  );
+
+  topLinks.forEach((link) => {
+    link.addEventListener(
+      'click',
+      (e) => {
+        const rawHash = link.getAttribute('href');
+        if (!rawHash || rawHash === '#') return;
+
+        // Match either exact ID or space/dash variants (e.g. #sec-09 vs #sec 09)
+        const cleanId = decodeURIComponent(rawHash).replace(/^#/, '').trim();
+        const targetEl =
+          document.getElementById(cleanId) ||
+          document.getElementById(cleanId.replace(/\s+/g, '-')) ||
+          Array.from(document.querySelectorAll('section, .stage-section')).find(
+            (sec) => (sec.id || '').replace(/[\s-]+/g, '') === cleanId.replace(/[\s-]+/g, '')
+          );
+
+        if (!targetEl) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        // Try clicking a corresponding side-dot if one exists so existing state sync runs
+        const allSlides = Array.from(document.querySelectorAll('.stage-section, section[id^="sec"]'));
+        const idx = allSlides.indexOf(targetEl);
+        const dot =
+          idx !== -1
+            ? document.querySelector(
+                `.side-dots > :nth-child(${idx + 1}), .dot-nav > :nth-child(${idx + 1}), [data-slide="${idx + 1}"], [data-slide="${idx}"]`
+              )
+            : null;
+
+        if (dot && typeof dot.click === 'function') {
+          dot.click();
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      },
+      true
+    );
+  });
+})();
 /* --- [END SECTOR 00] --- */
 
 
