@@ -300,3 +300,201 @@ const slide09El = document.getElementById('sec-09');
 const slide10El = document.getElementById('sec-10');
 /* --- [END SLIDE 10 SCRIPT HOOK] --- */
 
+/* =========================================================
+   1-SLIDE SCROLL LOCK, SPEED & ANIMATION REPLAY
+   ========================================================= */
+(() => {
+  const GLIDE_MS = 700;       // Slide travel time in ms (lower = faster, higher = slower)
+  const LOCK_MS = 780;        // Input lock time per step (keep slightly above GLIDE_MS)
+  const WHEEL_THRESHOLD = 24; // Ignores tiny trackpad micro-movements
+  const SWIPE_THRESHOLD = 48; // Minimum vertical swipe distance on touchscreens
+
+  let isLocked = false;
+  let lockTimer = null;
+  let touchStartY = 0;
+  let touchStartX = 0;
+
+  const getSlides = () => {
+    const raw = Array.from(
+      document.querySelectorAll('.stage-section, section[id^="sec"]')
+    );
+    return raw.filter((el, idx) => raw.indexOf(el) === idx);
+  };
+
+  const getScrollContainer = (slides) => {
+    if (!slides.length) return window;
+    const parent = slides[0].parentElement;
+    if (parent && parent !== document.body && parent !== document.documentElement) {
+      const style = window.getComputedStyle(parent);
+      const canScrollY =
+        (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+        parent.scrollHeight > parent.clientHeight + 4;
+      if (canScrollY) return parent;
+    }
+    return window;
+  };
+
+  const getCurrentSlideIndex = (slides, container) => {
+    const containerTop =
+      container === window ? 0 : container.getBoundingClientRect().top;
+
+    let bestIndex = 0;
+    let smallestDistance = Infinity;
+
+    slides.forEach((slide, idx) => {
+      const dist = Math.abs(slide.getBoundingClientRect().top - containerTop);
+      if (dist < smallestDistance) {
+        smallestDistance = dist;
+        bestIndex = idx;
+      }
+    });
+
+    return bestIndex;
+  };
+
+  const replayAnimations = (slide) => {
+    if (!slide) return;
+    const animatedEls = slide.querySelectorAll(
+      '.content-panel, .prop-left, .prop-right, [class*="anim"]'
+    );
+    animatedEls.forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+  };
+
+  const setActiveSlideState = (slides, targetIndex) => {
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle('is-active', idx === targetIndex);
+    });
+    replayAnimations(slides[targetIndex]);
+  };
+
+  const glideToSlide = (slide, container, duration = GLIDE_MS) => {
+    const containerTop =
+      container === window ? 0 : container.getBoundingClientRect().top;
+    const startScrollTop =
+      container === window ? window.scrollY : container.scrollTop;
+    const deltaY = slide.getBoundingClientRect().top - containerTop;
+    const targetScrollTop = startScrollTop + deltaY;
+    const startTime = performance.now();
+
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    const frame = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const nextPos =
+        startScrollTop + (targetScrollTop - startScrollTop) * easeOutCubic(progress);
+
+      if (container === window) {
+        window.scrollTo(0, nextPos);
+      } else {
+        container.scrollTop = nextPos;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      }
+    };
+
+    requestAnimationFrame(frame);
+  };
+
+  const armLock = () => {
+    isLocked = true;
+    if (lockTimer) window.clearTimeout(lockTimer);
+    lockTimer = window.setTimeout(() => {
+      isLocked = false;
+    }, LOCK_MS);
+  };
+
+  const stepSlide = (direction) => {
+    if (isLocked) return;
+
+    const slides = getSlides();
+    if (slides.length <= 1) return;
+
+    const container = getScrollContainer(slides);
+    const currentIdx = getCurrentSlideIndex(slides, container);
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, currentIdx + direction));
+
+    if (nextIdx === currentIdx) return;
+
+    armLock();
+    glideToSlide(slides[nextIdx], container, GLIDE_MS);
+
+    window.setTimeout(() => {
+      setActiveSlideState(slides, nextIdx);
+    }, Math.round(GLIDE_MS * 0.4));
+  };
+
+  const isInsideScrollableChild = (target, deltaY) => {
+    let el = target instanceof Element ? target : null;
+    while (el && !el.matches('.stage-section, section[id^="sec"]')) {
+      const style = window.getComputedStyle(el);
+      if (
+        (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+        el.scrollHeight > el.clientHeight + 2
+      ) {
+        const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+        const atTop = el.scrollTop <= 2;
+        if ((deltaY > 0 && !atBottom) || (deltaY < 0 && !atTop)) {
+          return true;
+        }
+      }
+      el = el.parentElement;
+    }
+    return false;
+  };
+
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaY) < WHEEL_THRESHOLD) return;
+      if (isInsideScrollableChild(e.target, e.deltaY)) return;
+
+      e.preventDefault();
+      if (isLocked) return;
+
+      stepSlide(e.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'touchend',
+    (e) => {
+      if (isLocked || !e.changedTouches.length) return;
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const dx = touchStartX - e.changedTouches[0].clientX;
+
+      if (Math.abs(dy) < SWIPE_THRESHOLD || Math.abs(dy) < Math.abs(dx)) return;
+      if (isInsideScrollableChild(e.target, dy)) return;
+
+      stepSlide(dy > 0 ? 1 : -1);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('keydown', (e) => {
+    if (isLocked) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault();
+      stepSlide(1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      stepSlide(-1);
+    }
+  });
+})();
