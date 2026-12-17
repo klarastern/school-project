@@ -498,3 +498,30 @@ const slide10El = document.getElementById('sec-10');
     }
   });
 })();
+
+/* =========================================================
+   UNIFORM VIEWPORT SCALE CALCULATOR (PHONE / LAPTOP / TV)
+   ========================================================= */
+(() => {
+  const DESIGN_W = 1440;
+  const DESIGN_H = 820;
+  const SAFE_MARGIN = 0.96; // Slight breathing room so edges don't clip on TV overscan
+
+  const updateStageScale = () => {
+    const vw = window.innerWidth || DESIGN_W;
+    const vh = window.innerHeight || DESIGN_H;
+
+    const scaleX = (vw * SAFE_MARGIN) / DESIGN_W;
+    const scaleY = (vh * SAFE_MARGIN) / DESIGN_H;
+    const uniformScale = Math.min(scaleX, scaleY);
+
+    document.documentElement.style.setProperty(
+      '--stage-scale',
+      uniformScale.toFixed(4)
+    );
+  };
+
+  updateStageScale();
+  window.addEventListener('resize', updateStageScale, { passive: true });
+  window.addEventListener('orientationchange', updateStageScale, { passive: true });
+})();

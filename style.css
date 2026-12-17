@@ -2529,3 +2529,37 @@ body.is-ready .slide-01 .intro-item {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+/* =========================================================
+   UNIFORM CENTERED STAGE SCALER (SAME LAYOUT ACROSS SCREENS)
+   ========================================================= */
+:root {
+  --design-w: 1440px;
+  --design-h: 820px;
+  --stage-scale: 1;
+}
+
+/* Center the main slide stage inside the viewport */
+.stage-section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main content wrapper scaled uniformly from center */
+.stage-section > .stage-inner,
+.stage-section > .slide-inner {
+  width: var(--design-w);
+  height: var(--design-h);
+  flex: 0 0 auto;
+  position: relative;
+  transform: translate3d(0, 0, 0) scale(var(--stage-scale));
+  transform-origin: center center;
+}
+
+/* Fallback if slides don't use a single .stage-inner wrapper */
+.stage-section.use-auto-stage > *:not(.stage-bg):not(.bg-base) {
+  transform-origin: center center;
+}
