@@ -2428,9 +2428,197 @@ body.is-ready .slide-01 .intro-item {
 /* --- [END SLIDE 08] --- */
 
 
-/* --- [SLIDE 09: TRẢI NGHIỆM THỰC TẾ] --- */
-.slide-09 {}
-/* --- [END SLIDE 09] --- */
+/* =========================================================
+   [SLIDE 09: 5-COLUMN VERTICAL HOVER SHOWCASE] — ISOLATED
+   ========================================================= */
+.slide-09 .s09-stage {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  background: #0c0d0f;
+}
+
+.slide-09 .s09-columns {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.slide-09 .s09-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d0e10;
+  color: #f4efe6;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+  outline: none;
+}
+
+.slide-09 .s09-col:last-child {
+  border-right: 0;
+}
+
+.slide-09 .s09-col-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.slide-09 .s09-col-img,
+.slide-09 .s09-col-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42) contrast(1.06) saturate(0.52);
+  transform: scale(1);
+  transition:
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-09 .s09-col-video {
+  display: none;
+}
+
+.slide-09 .s09-col.has-video .s09-col-video {
+  display: block;
+}
+
+.slide-09 .s09-col.has-video .s09-col-img {
+  display: none;
+}
+
+/* Fade over the column from top/bottom/sides toward the middle on hover */
+.slide-09 .s09-col-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10, 11, 13, 0.88) 0%,
+      rgba(10, 11, 13, 0.18) 36%,
+      rgba(10, 11, 13, 0.12) 50%,
+      rgba(10, 11, 13, 0.22) 66%,
+      rgba(10, 11, 13, 0.92) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(227, 175, 84, 0) 25%,
+      rgba(10, 11, 13, 0.65) 100%
+    );
+  transition: opacity 0.5s ease, background 0.5s ease;
+}
+
+.slide-09 .s09-col:hover .s09-col-img,
+.slide-09 .s09-col:focus-visible .s09-col-img,
+.slide-09 .s09-col:hover .s09-col-video,
+.slide-09 .s09-col:focus-visible .s09-col-video {
+  filter: brightness(0.92) contrast(1.05) saturate(1.12);
+  transform: scale(1.045);
+}
+
+.slide-09 .s09-col:hover .s09-col-fade,
+.slide-09 .s09-col:focus-visible .s09-col-fade {
+  opacity: 1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(14, 12, 10, 0.82) 0%,
+      rgba(227, 175, 84, 0.10) 35%,
+      rgba(14, 12, 10, 0.06) 50%,
+      rgba(227, 175, 84, 0.14) 68%,
+      rgba(12, 10, 8, 0.92) 100%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(244, 210, 150, 0.14) 0%,
+      rgba(10, 10, 12, 0.55) 100%
+    );
+}
+
+.slide-09 .s09-col-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  transform: translateY(10px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-09 .s09-col:hover .s09-col-content,
+.slide-09 .s09-col:focus-visible .s09-col-content {
+  transform: translateY(-4px);
+}
+
+.slide-09 .s09-col-title {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.35rem, 2vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+}
+
+.slide-09 .s09-col-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.72);
+}
+
+.slide-09 .s09-col-line {
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin-top: 8px;
+  background: rgba(244, 239, 230, 0.45);
+  transition: height 0.4s ease, background-color 0.4s ease;
+}
+
+.slide-09 .s09-col:hover .s09-col-line,
+.slide-09 .s09-col:focus-visible .s09-col-line {
+  height: 40px;
+  background: var(--gold, #e3af54);
+}
+
+.slide-09 .s09-col-more {
+  margin-top: 10px;
+  padding: 7px 18px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(244, 239, 230, 0.45);
+  background: rgba(12, 11, 10, 0.55);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.slide-09 .s09-col:hover .s09-col-more,
+.slide-09 .s09-col:focus-visible .s09-col-more {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: rgba(227, 175, 84, 0.85);
+  background: rgba(227, 175, 84, 0.16);
+}
 
 
 /* --- [SLIDE 10: LIÊN HỆ] --- */

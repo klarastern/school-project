@@ -292,9 +292,48 @@ if (slide08El) {
 }
 /* --- [END SLIDE 08 SCRIPT HOOK] --- */
 
-/* --- [SLIDE 09 SCRIPT HOOK] --- */
-const slide09El = document.getElementById('sec-09');
-/* --- [END SLIDE 09 SCRIPT HOOK] --- */
+/* =========================================================
+   [SLIDE 09 SCRIPT HOOK] — 5-COLUMN INTERFACE & LIBRARY HOOK
+   ========================================================= */
+(() => {
+  const cols = Array.from(document.querySelectorAll('.slide-09 .s09-col'));
+  if (!cols.length) return;
+
+  cols.forEach((col) => {
+    const video = col.querySelector('.s09-col-video');
+    const source = video ? video.querySelector('source') : null;
+    const presetSrc = source ? source.getAttribute('data-src') : '';
+
+    // Activate <video> automatically only when data-src is populated later
+    if (video && source && presetSrc && !source.getAttribute('src')) {
+      source.setAttribute('src', presetSrc);
+      video.load();
+      col.classList.add('has-video');
+    }
+
+    col.addEventListener('mouseenter', () => {
+      if (col.classList.contains('has-video') && video) {
+        video.play().catch(() => {});
+      }
+    });
+
+    col.addEventListener('mouseleave', () => {
+      if (col.classList.contains('has-video') && video) {
+        video.pause();
+      }
+    });
+
+    col.addEventListener('click', () => {
+      const key = col.getAttribute('data-library-key') || 'col-01';
+      // Backbone placeholder: replace or extend window.onSlide09LibrarySelect later
+      if (typeof window.onSlide09LibrarySelect === 'function') {
+        window.onSlide09LibrarySelect(key, col);
+      } else {
+        col.dataset.lastClicked = key;
+      }
+    });
+  });
+})();
 
 /* --- [SLIDE 10 SCRIPT HOOK] --- */
 const slide10El = document.getElementById('sec-10');
