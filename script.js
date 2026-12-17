@@ -659,3 +659,95 @@ const slide10El = document.getElementById('sec-10');
   window.addEventListener('resize', updateStageScale, { passive: true });
   window.addEventListener('orientationchange', updateStageScale, { passive: true });
 })();
+
+/* =========================================================
+   TOP NAV DIRECT SLIDE RESOLVER (FIXES #09 & #10 CLICKS)
+   ========================================================= */
+(() => {
+  const getAllSlides = () => {
+    const list = Array.from(
+      document.querySelectorAll('.stage-section, section[id^="sec"], [data-slide]')
+    );
+    // Deduplicate while keeping DOM order
+    return list.filter((el, i) => list.indexOf(el) === i && el.matches('section, .stage-section'));
+  };
+
+  const goToSlideIndex = (targetIdx, targetEl) => {
+    const slides = getAllSlides();
+    const idx =
+      typeof targetIdx === 'number' && targetIdx >= 0
+        ? targetIdx
+        : slides.indexOf(targetEl);
+
+    if (idx === -1 || !slides[idx]) return;
+    const dest = slides[idx];
+
+    // Prefer matching right-side dot / nav control if present
+    const dots = Array.from(
+      document.querySelectorAll('.side-dots button, .side-dots a, .dot-nav button, .dot-nav a, [class*="dot"] button, [class*="dot"] a')
+    );
+    if (dots[idx] && typeof dots[idx].click === 'function' && !dots[idx].closest('header, nav')) {
+      dots[idx].dataset.fromTopNav = '1';
+      dots[idx].click();
+      delete dots[idx].dataset.fromTopNav;
+      return;
+    }
+
+    // Fallback: toggle active class + smooth scroll container/window
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  document.addEventListener(
+    'click',
+    (e) => {
+      const link = e.target.closest('header a, header button, .top-nav a, .top-nav button, nav a, nav button');
+      if (!link) return;
+
+      // Ignore clicks we dispatched ourselves to a dot
+      if (link.dataset.fromTopNav === '1') return;
+
+      const slides = getAllSlides();
+      if (!slides.length) return;
+
+      const rawHref = (link.getAttribute('href') || '').trim();
+      const dataSlide = link.getAttribute('data-slide') || link.getAttribute('data-target');
+      const labelText = (link.textContent || '').trim();
+
+      let matchedIdx = -1;
+
+      // 1. Check numeric prefix like "09 Trải Nghiệm" or "10 Liên Hệ"
+      const numMatch = labelText.match(/^\s*0?([1-9]|10)\b/);
+      if (numMatch) {
+        matchedIdx = parseInt(numMatch[1], 10) - 1;
+      }
+
+      // 2. Check data-slide attribute (1-based or 0-based)
+      if (matchedIdx === -1 && dataSlide !== null) {
+        const parsed = parseInt(dataSlide, 10);
+        if (!Number.isNaN(parsed)) {
+          matchedIdx = slides[parsed] ? parsed : slides[parsed - 1] ? parsed - 1 : -1;
+        }
+      }
+
+      // 3. Check href="#..."
+      if (matchedIdx === -1 && rawHref.startsWith('#') && rawHref.length > 1) {
+        const cleanId = decodeURIComponent(rawHref.slice(1)).trim();
+        const byId =
+          document.getElementById(cleanId) ||
+          document.getElementById(cleanId.replace(/\s+/g, '-')) ||
+          document.getElementById(cleanId.replace(/\s+/g, '_'));
+        if (byId) {
+          matchedIdx = slides.indexOf(byId);
+        }
+      }
+
+      if (matchedIdx >= 0 && matchedIdx < slides.length) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        goToSlideIndex(matchedIdx, slides[matchedIdx]);
+      }
+    },
+    true
+  );
+})();

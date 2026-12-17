@@ -2429,13 +2429,14 @@ body.is-ready .slide-01 .intro-item {
 
 
 /* =========================================================
-   [SLIDE 09: 5-STRIP SHOWCASE] — COMPLETE CSS
+   [SLIDE 09: 5-STRIP SHOWCASE] — WITH SIDE FADE ON HOVER
    ========================================================= */
 .slide-09 {
   --s09-rest-filter: brightness(0.68) contrast(0.96) saturate(0.25);
   --s09-hover-filter: brightness(1.05) contrast(1.04) saturate(1.15);
   --s09-rest-fade: rgba(14, 15, 18, 0.35);
-  --s09-hover-fade-edge: rgba(14, 12, 10, 0.82);
+  --s09-hover-fade-edge: rgba(14, 12, 10, 0.84);
+  --s09-hover-side-fade: rgba(12, 11, 10, 0.72);
   --s09-hover-fade-mid: rgba(14, 12, 10, 0.08);
   padding: 0 !important;
 }
@@ -2492,7 +2493,6 @@ body.is-ready .slide-01 .intro-item {
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Fades in from top & bottom across ~half of the hovered strip */
 .slide-09 .s09-col-fade {
   position: absolute;
   inset: 0;
@@ -2501,6 +2501,23 @@ body.is-ready .slide-01 .intro-item {
   pointer-events: none;
   background: var(--s09-rest-fade);
   transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Side-in fade layer (fades from left/right sides of the hovered strip toward center) */
+.slide-09 .s09-col-fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    to right,
+    var(--s09-hover-side-fade) 0%,
+    rgba(12, 11, 10, 0.22) 28%,
+    rgba(12, 11, 10, 0) 50%,
+    rgba(12, 11, 10, 0.22) 72%,
+    var(--s09-hover-side-fade) 100%
+  );
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slide-09 .s09-col:hover .s09-col-img,
@@ -2519,6 +2536,11 @@ body.is-ready .slide-01 .intro-item {
     rgba(14, 12, 10, 0.48) 75%,
     var(--s09-hover-fade-edge) 100%
   );
+}
+
+.slide-09 .s09-col:hover .s09-col-fade::after,
+.slide-09 .s09-col:focus-visible .s09-col-fade::after {
+  opacity: 1;
 }
 
 .slide-09 .s09-col-content {
