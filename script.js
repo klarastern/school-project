@@ -301,18 +301,20 @@ const slide10El = document.getElementById('sec-10');
 /* --- [END SLIDE 10 SCRIPT HOOK] --- */
 
 /* =========================================================
-   1-SLIDE SCROLL LOCK, SPEED & ANIMATION REPLAY
+   1-SLIDE SCROLL LOCK, SPEED & ANIMATION REPLAY (TIGHTENED)
    ========================================================= */
 (() => {
-  const GLIDE_MS = 700;       // Slide travel time in ms (lower = faster, higher = slower)
-  const LOCK_MS = 780;        // Input lock time per step (keep slightly above GLIDE_MS)
+  const GLIDE_MS = 700;       // Slide travel time in ms
+  const LOCK_MS = 820;        // Input lock time per step (keep slightly above GLIDE_MS)
   const WHEEL_THRESHOLD = 24; // Ignores tiny trackpad micro-movements
-  const SWIPE_THRESHOLD = 48; // Minimum vertical swipe distance on touchscreens
+  const SWIPE_THRESHOLD = 42; // Minimum vertical swipe distance on touchscreens
 
   let isLocked = false;
   let lockTimer = null;
+  let activeRaf = null;
   let touchStartY = 0;
   let touchStartX = 0;
+  let touchAxis = null; // 'y' | 'x' | null
 
   const getSlides = () => {
     const raw = Array.from(
@@ -332,6 +334,23 @@ const slide10El = document.getElementById('sec-10');
       if (canScrollY) return parent;
     }
     return window;
+  };
+
+  const setScrollPos = (container, pos) => {
+    if (container === window) {
+      window.scrollTo(0, pos);
+    } else {
+      container.scrollTop = pos;
+    }
+  };
+
+  const getScrollPos = (container) =>
+    container === window ? window.scrollY : container.scrollTop;
+
+  const getSlideTargetPos = (slide, container) => {
+    const containerTop =
+      container === window ? 0 : container.getBoundingClientRect().top;
+    return getScrollPos(container) + (slide.getBoundingClientRect().top - containerTop);
   };
 
   const getCurrentSlideIndex = (slides, container) => {
@@ -371,15 +390,12 @@ const slide10El = document.getElementById('sec-10');
     replayAnimations(slides[targetIndex]);
   };
 
-  const glideToSlide = (slide, container, duration = GLIDE_MS) => {
-    const containerTop =
-      container === window ? 0 : container.getBoundingClientRect().top;
-    const startScrollTop =
-      container === window ? window.scrollY : container.scrollTop;
-    const deltaY = slide.getBoundingClientRect().top - containerTop;
-    const targetScrollTop = startScrollTop + deltaY;
-    const startTime = performance.now();
+  const glideToSlide = (slide, container, onComplete, duration = GLIDE_MS) => {
+    if (activeRaf) cancelAnimationFrame(activeRaf);
 
+    const startScrollTop = getScrollPos(container);
+    const targetScrollTop = getSlideTargetPos(slide, container);
+    const startTime = performance.now();
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
     const frame = (now) => {
@@ -387,18 +403,19 @@ const slide10El = document.getElementById('sec-10');
       const nextPos =
         startScrollTop + (targetScrollTop - startScrollTop) * easeOutCubic(progress);
 
-      if (container === window) {
-        window.scrollTo(0, nextPos);
-      } else {
-        container.scrollTop = nextPos;
-      }
+      setScrollPos(container, nextPos);
 
       if (progress < 1) {
-        requestAnimationFrame(frame);
+        activeRaf = requestAnimationFrame(frame);
+      } else {
+        // Hard-snap to exact slide top so rapid swipes/scrollbars can't drift mid-slide
+        setScrollPos(container, getSlideTargetPos(slide, container));
+        activeRaf = null;
+        if (typeof onComplete === 'function') onComplete();
       }
     };
 
-    requestAnimationFrame(frame);
+    activeRaf = requestAnimationFrame(frame);
   };
 
   const armLock = () => {
@@ -422,11 +439,12 @@ const slide10El = document.getElementById('sec-10');
     if (nextIdx === currentIdx) return;
 
     armLock();
-    glideToSlide(slides[nextIdx], container, GLIDE_MS);
+    setActiveSlideState(slides, nextIdx);
 
-    window.setTimeout(() => {
-      setActiveSlideState(slides, nextIdx);
-    }, Math.round(GLIDE_MS * 0.4));
+    glideToSlide(slides[nextIdx], container, () => {
+      // Ensure final landing position is exact once glide completes
+      setScrollPos(container, getSlideTargetPos(slides[nextIdx], container));
+    }, GLIDE_MS);
   };
 
   const isInsideScrollableChild = (target, deltaY) => {
@@ -448,52 +466,80 @@ const slide10El = document.getElementById('sec-10');
     return false;
   };
 
+  // 1. Wheel / Trackpad: Always block extra scroll during lock or 1-slide step
   window.addEventListener(
     'wheel',
     (e) => {
-      if (Math.abs(e.deltaY) < WHEEL_THRESHOLD) return;
       if (isInsideScrollableChild(e.target, e.deltaY)) return;
+      if (Math.abs(e.deltaY) < WHEEL_THRESHOLD && !isLocked) return;
 
       e.preventDefault();
-      if (isLocked) return;
+      if (isLocked || Math.abs(e.deltaY) < WHEEL_THRESHOLD) return;
 
       stepSlide(e.deltaY > 0 ? 1 : -1);
     },
     { passive: false }
   );
 
+  // 2. Touch Swipe (Mobile & Trackpad Touch): Lock vertical drag & step 1 slide
   window.addEventListener(
     'touchstart',
     (e) => {
       if (e.touches.length !== 1) return;
       touchStartY = e.touches[0].clientY;
       touchStartX = e.touches[0].clientX;
+      touchAxis = null;
     },
     { passive: true }
   );
 
   window.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - touchStartY;
+      const dx = e.touches[0].clientX - touchStartX;
+
+      if (!touchAxis && (Math.abs(dy) > 10 || Math.abs(dx) > 10)) {
+        touchAxis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+      }
+
+      if (touchAxis === 'y' && !isInsideScrollableChild(e.target, -dy)) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
     'touchend',
     (e) => {
-      if (isLocked || !e.changedTouches.length) return;
+      if (!e.changedTouches.length) return;
       const dy = touchStartY - e.changedTouches[0].clientY;
       const dx = touchStartX - e.changedTouches[0].clientX;
 
-      if (Math.abs(dy) < SWIPE_THRESHOLD || Math.abs(dy) < Math.abs(dx)) return;
+      const wasVertical = touchAxis === 'y' || Math.abs(dy) >= Math.abs(dx);
+      touchAxis = null;
+
+      if (!wasVertical || Math.abs(dy) < SWIPE_THRESHOLD) return;
       if (isInsideScrollableChild(e.target, dy)) return;
+      if (isLocked) return;
 
       stepSlide(dy > 0 ? 1 : -1);
     },
     { passive: true }
   );
 
+  // 3. Keyboard navigation: 1 slide at a time
   window.addEventListener('keydown', (e) => {
-    if (isLocked) return;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    if (['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp'].includes(e.key)) {
       e.preventDefault();
+    }
+    if (isLocked) return;
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
       stepSlide(1);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-      e.preventDefault();
       stepSlide(-1);
     }
   });
