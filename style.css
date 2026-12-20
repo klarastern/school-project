@@ -2221,114 +2221,110 @@ body.is-ready .slide-01 .intro-item {
 
 /* LAYER 2B: FOREGROUND TRANSPARENT PNG CHARACTER / SUBJECT LEANING LEFT */
 .slide-08 .s08-char-stage {
-  position: absolute;
-  top: 0;
-  left: 8vw;
-  bottom: 0;
-  width: 54vw;
-  z-index: 4;
-  pointer-events: none;
+  left: 4vw;
+  width: 64vw;
   overflow: visible;
 }
 
 .slide-08 .s08-char-item {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: var(--char-align, flex-end);
-  justify-content: var(--char-justify, flex-start);
-  opacity: 0;
+  align-items: flex-start;
+  justify-content: flex-start;
   transform:
     translate3d(
-      calc(var(--char-x, 2%) - 24px),
-      var(--char-y, 0%),
+      calc(var(--char-x, 8%) - 36px),
+      calc(var(--char-y, 4%) + 6%),
       0
     )
-    scale(var(--char-scale, 1));
-  transform-origin: var(--char-origin, 50% 85%);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    scale(var(--char-scale, 1.38));
+  transform-origin: var(--char-origin, 45% 25%);
 }
 
 .slide-08 .s08-char-item.is-current {
-  opacity: 1;
   transform:
-    translate3d(var(--char-x, 2%), var(--char-y, 0%), 0)
-    scale(var(--char-scale, 1));
+    translate3d(var(--char-x, 8%), var(--char-y, 4%), 0)
+    scale(var(--char-scale, 1.38));
 }
 
 .slide-08 .s08-char-png {
-  max-height: var(--char-max-h, 94vh);
-  max-width: var(--char-max-w, 100%);
+  /* Oversize past 100vh so legs/bases sink beneath the page */
+  height: var(--char-h, 124vh);
+  max-height: none;
+  max-width: none;
   width: auto;
-  height: auto;
   object-fit: contain;
-  filter: drop-shadow(12px 18px 34px rgba(0, 0, 0, 0.85));
+  object-position: top left;
+
+  /* Remove the bottom fade that was clipping legs above the edge */
   -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 84%,
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 84%,
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 92%,
     transparent 100%
   );
+
+  /* Rim/depth separation so cutouts feel like boss art, not pasted PNGs */
+  filter:
+    drop-shadow(0 24px 44px rgba(0, 0, 0, 0.92))
+    drop-shadow(10px 0 26px rgba(227, 175, 84, 0.14))
+    contrast(1.06)
+    saturate(1.08);
 }
 
-/* Per-subject WWM-style seam proportions */
+/* Per-subject boss framing */
 .slide-08 .s08-char-item[data-char="lan-su-rong"] {
-  --char-x: 4%;
-  --char-y: 0%;
-  --char-scale: 1.04;
-  --char-max-h: 96vh;
-  --char-origin: 50% 90%;
+  --char-x: 11%;
+  --char-y: -2%;
+  --char-h: 138vh;
+  --char-scale: 1.16;
+  --char-origin: 45% 15%;
 }
 
 .slide-08 .s08-char-item[data-char="bai-choi"] {
-  --char-x: 10%;
-  --char-y: -6%;
-  --char-scale: 1.08;
-  --char-max-h: 72vh;
-  --char-align: center;
-  --char-origin: 50% 50%;
+  --char-x: 18%;
+  --char-y: 12%;
+  --char-h: 112vh;
+  --char-scale: 1.12;
+  --char-origin: 50% 35%;
 }
 
 .slide-08 .s08-char-item[data-char="hoa-dang"] {
-  --char-x: 6%;
-  --char-y: 4%;
-  --char-scale: 1.06;
-  --char-max-h: 66vh;
-  --char-origin: 50% 85%;
+  --char-x: 9%;
+  --char-y: 28%;
+  --char-h: 96vh;
+  --char-scale: 1.24;
+  --char-origin: 45% 65%;
 }
 
 .slide-08 .s08-char-item[data-char="cau-ngu"] {
-  --char-x: 8%;
-  --char-y: 2%;
-  --char-scale: 1.1;
-  --char-max-h: 95vh;
-  --char-origin: 50% 90%;
+  --char-x: 14%;
+  --char-y: 6%;
+  --char-h: 136vh;
+  --char-scale: 1.18;
+  --char-origin: 50% 20%;
 }
 
 .slide-08 .s08-char-item[data-char="tho-cung"] {
-  --char-x: 10%;
-  --char-y: -2%;
-  --char-scale: 1;
-  --char-max-h: 88vh;
-  --char-align: center;
-  --char-origin: 50% 60%;
+  --char-x: 16%;
+  --char-y: 8%;
+  --char-h: 128vh;
+  --char-scale: 1.12;
+  --char-origin: 50% 25%;
 }
 
 .slide-08 .s08-char-item[data-char="long-den"] {
-  --char-x: 4%;
-  --char-y: 0%;
-  --char-scale: 1.02;
-  --char-max-h: 92vh;
-  --char-align: flex-start;
-  --char-origin: 50% 10%;
+  --char-x: 8%;
+  --char-y: -8%;
+  --char-h: 118vh;
+  --char-scale: 1.15;
+  --char-origin: 50% 5%;
 }
 
 /* LAYER 3A: FAR-LEFT VERTICAL BOSS/CULTURE MENU */
