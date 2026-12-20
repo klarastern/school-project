@@ -2223,30 +2223,35 @@ body.is-ready .slide-01 .intro-item {
 .slide-08 .s08-char-stage {
   position: absolute;
   top: 0;
-  left: 4vw;
+  left: 14vw;
   bottom: 0;
-  width: 64vw;
+  width: 46vw;
   z-index: 4;
   pointer-events: none;
   overflow: visible;
 }
 
 .slide-08 .s08-char-item {
+  --char-x: 0%;
+  --char-y: 0%;
+  --char-h: 120vh;
+  --char-max-w: 44vw;
+  --char-scale: 1;
+  --char-origin: 50% 60%;
+  --char-align-y: end;
+
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-rows: 1fr;
+  align-items: var(--char-align-y);
+  justify-items: center;
   opacity: 0;
   visibility: hidden;
   transform:
-    translate3d(
-      calc(var(--char-x, 12%) - 36px),
-      calc(var(--char-y, 4%) + 6%),
-      0
-    )
-    scale(var(--char-scale, 1.15));
-  transform-origin: var(--char-origin, 45% 25%);
+    translate3d(calc(var(--char-x) - 28px), calc(var(--char-y) + 4%), 0)
+    scale(calc(var(--char-scale) * 0.98));
+  transform-origin: var(--char-origin);
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2257,8 +2262,8 @@ body.is-ready .slide-01 .intro-item {
   opacity: 1;
   visibility: visible;
   transform:
-    translate3d(var(--char-x, 12%), var(--char-y, 4%), 0)
-    scale(var(--char-scale, 1.15));
+    translate3d(var(--char-x), var(--char-y), 0)
+    scale(var(--char-scale));
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2267,24 +2272,24 @@ body.is-ready .slide-01 .intro-item {
 
 .slide-08 .s08-char-png {
   display: block;
-  height: var(--char-h, 124vh);
-  max-height: none;
-  max-width: none;
   width: auto;
+  height: var(--char-h);
+  max-width: var(--char-max-w);
+  max-height: none;
   object-fit: contain;
-  object-position: top left;
+  object-position: center var(--char-align-y);
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 5%,
-    #000 92%,
+    #000 6%,
+    #000 94%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 5%,
-    #000 92%,
+    #000 6%,
+    #000 94%,
     transparent 100%
   );
   filter:
@@ -2294,56 +2299,73 @@ body.is-ready .slide-01 .intro-item {
     saturate(1.08);
 }
 
-/* Per-subject boss framing */
+/* 1. Lân Sư Rồng — tall seam dominance, legs sink below */
 .slide-08 .s08-char-item[data-char="lan-su-rong"] {
-  --char-x: 16%;
-  --char-y: 4%;
-  --char-h: 124vh;
-  --char-scale: 1.06;
-  --char-origin: 45% 25%;
-}
-
-.slide-08 .s08-char-item[data-char="bai-choi"] {
-  --char-x: 18%;
-  --char-y: 10%;
-  --char-h: 108vh;
-  --char-scale: 1.08;
-  --char-origin: 50% 45%;
-}
-
-.slide-08 .s08-char-item[data-char="hoa-dang"] {
-  --char-x: 4%;
-  --char-y: 18%;
-  --char-h: 88vh;
-  --char-scale: 1.08;
-  --char-origin: 40% 70%;
-}
-
-.slide-08 .s08-char-item[data-char="cau-ngu"] {
   --char-x: -4%;
-  --char-y: -14%;
+  --char-y: 8%;
   --char-h: 132vh;
-  --char-scale: 1.12;
-  --char-origin: 40% 35%;
+  --char-max-w: 44vw;
+  --char-scale: 1.04;
+  --char-origin: 50% 80%;
+  --char-align-y: end;
 }
 
+/* 2. Bài Chòi — centered paddle across the seam */
+.slide-08 .s08-char-item[data-char="bai-choi"] {
+  --char-x: 4%;
+  --char-y: 0%;
+  --char-h: 92vh;
+  --char-max-w: 36vw;
+  --char-scale: 1.06;
+  --char-origin: 50% 50%;
+  --char-align-y: center;
+}
+
+/* 3. Thả Hoa Đăng — grounded across the seam, clear of right copy */
+.slide-08 .s08-char-item[data-char="hoa-dang"] {
+  --char-x: -6%;
+  --char-y: 12%;
+  --char-h: 74vh;
+  --char-max-w: 44vw;
+  --char-scale: 1.04;
+  --char-origin: 50% 80%;
+  --char-align-y: end;
+}
+
+/* 4. Lễ Hội Cầu Ngư — pulled left so the elder anchors the middle seam */
+.slide-08 .s08-char-item[data-char="cau-ngu"] {
+  --char-x: -16%;
+  --char-y: 10%;
+  --char-h: 126vh;
+  --char-max-w: 42vw;
+  --char-scale: 1.06;
+  --char-origin: 45% 75%;
+  --char-align-y: end;
+}
+
+/* 5. Tín Ngưỡng Thờ Cúng — centered on seam, capped from bottom-right title */
 .slide-08 .s08-char-item[data-char="tho-cung"] {
-  --char-x: 14%;
+  --char-x: -4%;
   --char-y: 4%;
-  --char-h: 116vh;
-  --char-scale: 1.04;
-  --char-origin: 50% 40%;
+  --char-h: 104vh;
+  --char-max-w: 38vw;
+  --char-scale: 1;
+  --char-origin: 50% 50%;
+  --char-align-y: center;
 }
 
+/* 6. Lồng Đèn — hanging from top seam */
 .slide-08 .s08-char-item[data-char="long-den"] {
-  --char-x: 10%;
-  --char-y: -6%;
-  --char-h: 106vh;
-  --char-scale: 1.04;
-  --char-origin: 50% 15%;
+  --char-x: -4%;
+  --char-y: -4%;
+  --char-h: 102vh;
+  --char-max-w: 44vw;
+  --char-scale: 1.02;
+  --char-origin: 50% 10%;
+  --char-align-y: start;
 }
 
-/* Keep bottom-right WWM title/copy readable over oversized bleed */
+/* Keep bottom-right WWM title/copy above seam bleed */
 .slide-08 .s08-copy,
 .slide-08 .cul-copy,
 .slide-08 [class*="copy"] {
