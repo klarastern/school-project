@@ -2225,22 +2225,27 @@ body.is-ready .slide-01 .intro-item {
   top: 0;
   left: 8vw;
   bottom: 0;
-  width: 52vw;
+  width: 54vw;
   z-index: 4;
   pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
+  overflow: visible;
 }
 
 .slide-08 .s08-char-item {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
+  align-items: var(--char-align, flex-end);
+  justify-content: var(--char-justify, flex-start);
   opacity: 0;
-  transform: translateX(calc(var(--char-x, -4%) - 24px)) scale(var(--char-scale, 1));
+  transform:
+    translate3d(
+      calc(var(--char-x, 2%) - 24px),
+      var(--char-y, 0%),
+      0
+    )
+    scale(var(--char-scale, 1));
+  transform-origin: var(--char-origin, 50% 85%);
   transition:
     opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2248,17 +2253,82 @@ body.is-ready .slide-01 .intro-item {
 
 .slide-08 .s08-char-item.is-current {
   opacity: 1;
-  transform: translateX(var(--char-x, -4%)) scale(var(--char-scale, 1));
+  transform:
+    translate3d(var(--char-x, 2%), var(--char-y, 0%), 0)
+    scale(var(--char-scale, 1));
 }
 
 .slide-08 .s08-char-png {
-  max-height: 92vh;
-  max-width: 100%;
+  max-height: var(--char-max-h, 94vh);
+  max-width: var(--char-max-w, 100%);
   width: auto;
   height: auto;
   object-fit: contain;
-  object-position: bottom left;
   filter: drop-shadow(12px 18px 34px rgba(0, 0, 0, 0.85));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 84%,
+    transparent 100%
+  );
+}
+
+/* Per-subject WWM-style seam proportions */
+.slide-08 .s08-char-item[data-char="lan-su-rong"] {
+  --char-x: 4%;
+  --char-y: 0%;
+  --char-scale: 1.04;
+  --char-max-h: 96vh;
+  --char-origin: 50% 90%;
+}
+
+.slide-08 .s08-char-item[data-char="bai-choi"] {
+  --char-x: 10%;
+  --char-y: -6%;
+  --char-scale: 1.08;
+  --char-max-h: 72vh;
+  --char-align: center;
+  --char-origin: 50% 50%;
+}
+
+.slide-08 .s08-char-item[data-char="hoa-dang"] {
+  --char-x: 6%;
+  --char-y: 4%;
+  --char-scale: 1.06;
+  --char-max-h: 66vh;
+  --char-origin: 50% 85%;
+}
+
+.slide-08 .s08-char-item[data-char="cau-ngu"] {
+  --char-x: 8%;
+  --char-y: 2%;
+  --char-scale: 1.1;
+  --char-max-h: 95vh;
+  --char-origin: 50% 90%;
+}
+
+.slide-08 .s08-char-item[data-char="tho-cung"] {
+  --char-x: 10%;
+  --char-y: -2%;
+  --char-scale: 1;
+  --char-max-h: 88vh;
+  --char-align: center;
+  --char-origin: 50% 60%;
+}
+
+.slide-08 .s08-char-item[data-char="long-den"] {
+  --char-x: 4%;
+  --char-y: 0%;
+  --char-scale: 1.02;
+  --char-max-h: 92vh;
+  --char-align: flex-start;
+  --char-origin: 50% 10%;
 }
 
 /* LAYER 3A: FAR-LEFT VERTICAL BOSS/CULTURE MENU */
