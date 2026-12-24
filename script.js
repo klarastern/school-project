@@ -751,3 +751,90 @@ const slide10El = document.getElementById('sec-10');
     true
   );
 })();
+
+(() => {
+  const VIDEO_SELECTOR = ".slide-05 .s05-bg-video, .slide-08 .s08-video";
+  const ACTIVE_PARENT_SELECTOR = ".s05-scene.is-current, .s08-media-item.is-current";
+  const SECTION_SELECTOR = "#sec-05, #sec-08, .slide-05, .slide-08";
+
+  const activeSections = new Set();
+
+  function safePlay(video) {
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    if (video.preload === "none" || video.preload === "metadata") {
+      video.preload = "auto";
+    }
+    const p = video.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }
+
+  function safePause(video, reset = false) {
+    if (!video) return;
+    video.pause();
+    if (reset) {
+      try {
+        video.currentTime = 0;
+      } catch (_) {}
+    }
+  }
+
+  function syncDisplayVideos() {
+    const allVideos = document.querySelectorAll(VIDEO_SELECTOR);
+
+    allVideos.forEach((video) => {
+      const section = video.closest(SECTION_SELECTOR);
+      const isInActiveSection = section ? activeSections.has(section) : false;
+      const isCurrentItem = Boolean(video.closest(ACTIVE_PARENT_SELECTOR));
+
+      if (isInActiveSection && isCurrentItem) {
+        safePlay(video);
+      } else {
+        safePause(video, false);
+      }
+    });
+  }
+
+  // 1. Trigger automatically when entering Slide 05 or Slide 08
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          activeSections.add(entry.target);
+        } else {
+          activeSections.delete(entry.target);
+        }
+      });
+      syncDisplayVideos();
+    },
+    { threshold: [0, 0.35, 0.65] }
+  );
+
+  document.querySelectorAll(SECTION_SELECTOR).forEach((sec) => {
+    sectionObserver.observe(sec);
+  });
+
+  // 2. Re-sync when JS toggles .is-current on scenes/items inside 05 or 08
+  const stateObserver = new MutationObserver(() => {
+    syncDisplayVideos();
+  });
+
+  document
+    .querySelectorAll(".s05-backdrop-stage, .s08-media-stage")
+    .forEach((stage) => {
+      stateObserver.observe(stage, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ["class"],
+      });
+    });
+
+  // 3. Fallback for hash/nav jumps + first-gesture unlock if browser throttled
+  window.addEventListener("hashchange", () => setTimeout(syncDisplayVideos, 80));
+  document.addEventListener("DOMContentLoaded", syncDisplayVideos);
+  window.addEventListener("pointerdown", syncDisplayVideos, { passive: true });
+})();
